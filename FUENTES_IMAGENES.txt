@@ -1,0 +1,34 @@
+NovaFlux - Biblioteca con imágenes
+==================================
+
+Archivos incluidos:
+- index.html
+- juegos.js
+- ficha.html
+- ficha.js
+
+Las imágenes se cargan desde direcciones web externas; por tanto, se necesita conexión a Internet.
+Los enlaces pueden cambiar o dejar de estar disponibles. Si una imagen no carga, el diseño mostrará un aviso.
+
+Fuentes de imágenes enlazadas:
+- Midnight Club II: https://i.pinimg.com/736x/40/05/4e/40054ee37470439c56394bfca541f6f7.jpg
+- True Crime: Streets of LA (fotografía de Los Ángeles): https://miro.medium.com/v2/da%3Atrue/resize%3Afit%3A1200/0%2AgfoyMHx3isZyyoQF
+- True Crime: New York City (fotografía de Manhattan): https://static.wixstatic.com/media/e65b53_ae4917752a8442108b08ee6c022d7c7b~mv2.jpeg/v1/fill/w_940%2Ch_529%2Cal_c%2Cq_85/e65b53_ae4917752a8442108b08ee6c022d7c7b~mv2.jpeg
+- Olympic Imports (fotografía de coche modificado): https://assets.superstreetonline.com/f/174949291.jpg?height=&width=
+- Bodycam (imagen ilustrativa de cámara corporal): https://www.massong.com/media/9961/catalog/sap_bilder/Motorola%20V500.png?size=600
+- Midnight Club 3: DUB Edition: https://images.launchbox-app.com/a0b52f8a-8ce7-49e6-b21e-b285269dcf45.jpg
+- Need for Speed: Underground 2: https://psgames.ca/images/products/ps2-need-for-speed-underground-2.jpg
+- Need for Speed: Most Wanted (2005): https://gamehoard.com/cdn/shop/products/NeedforSpeed-MostWanted_USA_ecbd633e-7f81-4993-92b5-c3e1e5650b63.png?v=1651509478
+- Burnout 3: Takedown: https://cdn.thegamesdb.net/images/original/boxart/front/4158-1.jpg
+- Juiced: https://www.powerupgaming.ca/cdn/shop/products/58310_front_1024x.jpg?v=1731638303
+
+Nota:
+Las portadas y fotografías pertenecen a sus respectivos titulares o fuentes. Para publicar el sitio públicamente, revisa las condiciones de uso y licencias de cada imagen. Las fotos urbanas y de coches son imágenes ilustrativas, no capturas oficiales de True Crime ni de Olympic Imports.
+
+
+IMÁGENES APORTADAS POR EL USUARIO (galerías locales):
+- Olympic Imports: carbon.webp y bombastic.webp.
+- Bodycam: bodycam.jpeg y bcam.webp.
+Estas cuatro imágenes se incluyen dentro de este ZIP; no necesitan conexión para cargarse.
+
+TRÁILERS: se han añadido embeds de vídeo con identificadores verificados para Midnight Club 3: DUB Edition y Juiced. Para el resto se deja el aviso de tráiler pendiente en lugar de insertar un vídeo no verificado.

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaFlux | Bienvenido</title>
+
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="cuentas.css">
+
+    <!-- FUENTES FUTURISTAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&family=Archivo+Narrow:ital,wght@1,700;1,900&display=swap"
+    rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* PORTADA PRINCIPAL */
+
+        .portada-hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+
+            background: url('scifi.gif') no-repeat center center/cover;
+        }
+
+        /* LLAMAS MORADAS */
+
+        .capa-llamas {
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+
+            width: 100%;
+            height: 20vh;
+
+            background-image: url('fuegomorado.gif');
+            background-repeat: repeat-x;
+            background-position: bottom center;
+            background-size: contain;
+
+            z-index: 5;
+            mix-blend-mode: screen;
+            opacity: 0.98;
+            pointer-events: none;
+        }
+
+        /* CONTENIDO DE PORTADA */
+
+        .portada-contenido {
+            position: relative;
+            z-index: 10;
+
+            max-width: 900px;
+            padding: 20px;
+
+            animation: entradaBrutal 1s ease-out;
+        }
+
+        /* TITULO NOVAFLUX MORADO */
+
+        .portada-contenido h1 {
+
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+
+            font-size: 5rem;
+            margin-bottom: 10px;
+
+            text-transform: uppercase;
+            letter-spacing: 5px;
+
+            background: linear-gradient(
+                180deg,
+                #ffffff 0%,
+                #f3d9ff 30%,
+                #d291ff 65%,
+                #a855f7 100%
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+
+            text-shadow: none !important;
+
+            filter:
+                drop-shadow(0 0 5px #e6b3ff)
+                drop-shadow(0 0 15px #d291ff)
+                drop-shadow(0 0 30px #a855f7);
+
+            animation: parpadeoNeon 1.8s infinite alternate;
+        }
+
+        /* SUBTITULO */
+
+        .portada-contenido p {
+
+            font-family: 'Archivo Narrow', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+
+            font-size: 1.6rem;
+
+            color: white;
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+            text-shadow:
+                3px 3px 0px #000000,
+                -1px -1px 0px #000000,
+                1px -1px 0px #000000;
+        }
+
+        /* MENU DE NAVEGACION */
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            flex-wrap: wrap;
+            gap: 25px;
+
+            padding: 20px;
+
+            background: #080010;
+            border-top: 2px solid #a020f0;
+            border-bottom: 2px solid #a020f0;
+
+            box-shadow:
+                0 0 10px #a020f0,
+                0 0 20px #6500ff;
+        }
+
+        nav a {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+
+            transition: 0.3s;
+            padding: 10px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #d9a3ff;
+
+            text-shadow:
+                0 0 5px #a020f0,
+                0 0 15px #a020f0,
+                0 0 25px #6500ff;
+
+            transform: scale(1.08);
+        }
+
+        /* TEXTO NOVAFLUX EN MOVIMIENTO */
+
+        .barra-novaflux {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+
+            padding: 15px 0;
+            background: #080010;
+            box-sizing: border-box;
+        }
+
+        .barra-novaflux p {
+            display: inline-block;
+
+            padding-left: 100%;
+            margin: 0;
+
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+
+            letter-spacing: 4px;
+            color: #d9a3ff;
+
+            text-shadow:
+                0 0 5px #a020f0,
+                0 0 15px #9900ff,
+                0 0 25px #6500ff;
+
+            animation: moverTextoNovaflux 15s linear infinite;
+        }
+
+        /* BANNER DE REVISTAS */
+
+        .contenedor-marcas {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .banner-revistas {
+            background: url('mc2.jpg') no-repeat center center/cover;
+
+            padding: 40px 20px;
+            width: 100%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            flex-wrap: nowrap;
+            gap: 15px;
+        }
+
+        .banner-revistas img {
+            max-height: 100px;
+            width: auto;
+            max-width: 15%;
+
+            height: auto;
+            object-fit: contain;
+
+            flex-shrink: 1;
+            min-width: 0;
+        }
+
+        /* SECCION INTRODUCTORIA */
+
+        .seccion-intro {
+            padding: 60px 20px;
+            max-width: 900px;
+
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .seccion-intro h2 {
+            font-family: 'Orbitron', sans-serif;
+
+            font-size: 2.2rem;
+            font-weight: 800;
+
+            color: #a020f0;
+            text-transform: uppercase;
+
+            text-shadow:
+                0 0 5px #a020f0,
+                0 0 15px #8000ff;
+
+            margin-bottom: 20px;
+        }
+
+        .seccion-intro p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666666;
+        }
+
+        /* ANIMACIONES */
+
+        @keyframes entradaBrutal {
+            from {
+                opacity: 0;
+                transform: scale(1.3) rotate(-2deg);
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                filter: blur(0);
+            }
+        }
+
+        /* PARPADEO NEON MORADO */
+
+        @keyframes parpadeoNeon {
+
+            0%, 100% {
+                filter:
+                    drop-shadow(0 0 5px #e6b3ff)
+                    drop-shadow(0 0 20px #d291ff)
+                    brightness(1.2);
+            }
+
+            50% {
+                filter:
+                    drop-shadow(0 0 5px #d291ff)
+                    drop-shadow(0 0 30px #a855f7)
+                    brightness(1.4);
+            }
+        }
+
+        /* MOVIMIENTO DE EXTREMO A EXTREMO */
+
+        @keyframes moverTextoNovaflux {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* VERSION MOVIL */
+
+        @media (max-width: 768px) {
+
+            .portada-contenido h1 {
+                font-size: 3rem;
+                letter-spacing: 2px;
+            }
+
+            .portada-contenido p {
+                font-size: 1.1rem;
+            }
+
+            .capa-llamas {
+                height: 15vh;
+            }
+
+            nav {
+                gap: 8px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .barra-novaflux p {
+                font-size: 16px;
+            }
+
+            .banner-revistas {
+                gap: 8px;
+                padding: 20px 10px;
+            }
+
+            .banner-revistas img {
+                max-width: 16%;
+            }
+        }
+
+        /* CARRITO FLOTANTE EN UNA ESQUINA */
+
+        .carrito-flotante {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .carrito-boton {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #a020f0;
+            border-radius: 50%;
+            background: rgba(8, 0, 16, 0.92);
+            color: #ffffff;
+            font-size: 25px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #a020f0, 0 0 20px rgba(101, 0, 255, 0.55);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .carrito-boton:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 15px #d9a3ff, 0 0 28px #a020f0;
+        }
+
+        .carrito-contador {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: #a020f0;
+            color: white;
+            border: 1px solid white;
+            font: 700 12px Arial, sans-serif;
+        }
+
+        .carrito-panel {
+            display: none;
+            position: absolute;
+            top: 62px;
+            right: 0;
+            width: min(340px, calc(100vw - 30px));
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 18px;
+            border: 1px solid #a020f0;
+            border-radius: 12px;
+            background: rgba(8, 0, 16, 0.97);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(160, 32, 240, 0.7);
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .carrito-panel.abierto {
+            display: block;
+        }
+
+        .carrito-panel h2 {
+            margin: 0 0 14px;
+            color: #d9a3ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 17px;
+        }
+
+        .carrito-panel [data-cart-items] {
+            display: grid;
+            gap: 10px;
+        }
+
+        .carrito-panel .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(217, 163, 255, 0.25);
+            font-size: 13px;
+        }
+
+        .carrito-panel [data-cart-remove] {
+            border: 1px solid #a020f0;
+            border-radius: 5px;
+            padding: 5px 8px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .carrito-panel [data-cart-remove]:hover {
+            background: #a020f0;
+        }
+
+        .carrito-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #a020f0;
+            color: #d9a3ff;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .carrito-flotante {
+                top: 12px;
+                right: 12px;
+            }
+
+            .carrito-boton {
+                width: 46px;
+                height: 46px;
+                font-size: 22px;
+            }
+        }
+
+        /* =====================================
+           SOBRE NOVAFLUX
+        ===================================== */
+
+        .sobre-novaflux {
+            padding: 70px 25px;
+            background: linear-gradient(180deg, #10051a, #080010);
+            color: white;
+            text-align: center;
+            border-top: 2px solid #a020f0;
+        }
+
+        .sobre-novaflux .sobre-contenido {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .sobre-novaflux h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #d9a3ff;
+            font-size: clamp(25px, 4vw, 38px);
+            text-transform: uppercase;
+            text-shadow: 0 0 12px #a020f0;
+            margin-bottom: 20px;
+        }
+
+        .sobre-novaflux .sobre-intro {
+            max-width: 800px;
+            margin: 0 auto 35px;
+            color: #d0c4d8;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            text-align: left;
+        }
+
+        .sobre-card {
+            padding: 22px;
+            background: linear-gradient(145deg, #21102e, #100819);
+            border: 1px solid #7134a0;
+            border-radius: 8px;
+            box-shadow: 0 0 12px #a020f022;
+        }
+
+        .sobre-card h3 {
+            color: #d9a3ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            margin-top: 0;
+            letter-spacing: 1px;
+        }
+
+        .sobre-card p {
+            color: #c9bdcf;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .sobre-datos {
+            max-width: 700px;
+            margin: 35px auto 0;
+            padding: 22px;
+            background: #100819;
+            border: 1px solid #7134a0;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .sobre-datos p {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            margin: 0;
+            border-bottom: 1px solid #ffffff20;
+            color: #d0c4d8;
+            font-size: 13px;
+        }
+
+        .sobre-datos p:last-child {
+            border-bottom: none;
+        }
+
+        .sobre-datos strong {
+            color: #d9a3ff;
+            text-align: right;
+        }
+
+        @media (max-width: 650px) {
+            .sobre-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sobre-datos p {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .sobre-datos strong {
+                text-align: left;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CARRITO FLOTANTE: ESQUINA SUPERIOR DERECHA -->
+
+    <div class="carrito-flotante">
+
+        <button class="carrito-boton" id="abrirCarrito" type="button"
+                aria-label="Abrir carrito de la compra" aria-expanded="false"
+                aria-controls="panelCarrito">
+
+            🛒
+            <span class="carrito-contador" data-cart-count>0</span>
+
+        </button>
+
+        <section class="carrito-panel" id="panelCarrito" aria-label="Carrito de la compra">
+
+            <h2>Tu carrito</h2>
+
+            <div data-cart-items>
+                <p>El carrito está vacío.</p>
+            </div>
+
+            <div class="carrito-total">
+                <span>Total:</span>
+                <span data-cart-total>0,00 €</span>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="carrito.js" defer></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const boton = document.getElementById('abrirCarrito');
+            const panel = document.getElementById('panelCarrito');
+
+            if (!boton || !panel) return;
+
+            boton.addEventListener('click', function () {
+
+                const abierto = panel.classList.toggle('abierto');
+
+                boton.setAttribute('aria-expanded', String(abierto));
+
+            });
+
+            document.addEventListener('click', function (event) {
+
+                if (!event.target.closest('.carrito-flotante')) {
+
+                    panel.classList.remove('abierto');
+
+                    boton.setAttribute('aria-expanded', 'false');
+
+                }
+
+            });
+
+        });
+    </script>
+
+
+    <!-- PORTADA PRINCIPAL -->
+
+    <header class="portada-hero">
+
+        <div class="capa-llamas"></div>
+
+        <div class="portada-contenido">
+
+            <img
+                src="yinyinyin.gif"
+                alt="Logo NovaFlux"
+                width="90"
+                style="
+                    margin-bottom: 15px;
+                    filter: drop-shadow(0 0 10px #a020f0);
+                    animation: parpadeoNeon 1.8s infinite alternate;
+                "
+            >
+
+            <h1>NovaFlux</h1>
+
+            <p>Empresa de Videojuegos</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- MENU DE NAVEGACION -->
+
+    <nav id="contenido-principal">
+
+        <a href="inicio.html" class="active">Inicio</a>
+
+        <a href="index.html">Nuestra Biblioteca</a>
+       
+        <a href="playlist.html">ForoFlux</a>
+
+    </nav>
+
+
+    <!-- TEXTO NOVAFLUX EN MOVIMIENTO -->
+
+    <div class="barra-novaflux">
+
+        <p>
+            NOVAFLUX ✦ DE TODO UN POCO ☯ NOVAFLUX ✦ DE TODO UN POCO ☯
+        </p>
+
+    </div>
+
+
+    <!-- BANNER DE REVISTAS -->
+
+    <div class="contenedor-marcas">
+
+        <div class="banner-revistas">
+
+            <img src="AEM-Advanced-Engine-Management-Logo.png" alt="AEM">
+
+            <img src="OPTION-90s.jpg" alt="Option">
+
+            <img src="super-street-logo-blk-bgd-edited-1.png" alt="Super Street">
+
+            <img src="inthepaint.png" alt="DUB">
+
+            <img src="kochrecords.jpg" alt="Chrom & Flammen">
+
+            <img src="puma.png" alt="Puma">
+
+            <img src="ImportTuner-Logo.png" alt="Import Tuner">
+
+            <img src="motorola-one.gif" alt="Motorola">
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         SOBRE NOVAFLUX
+    ====================================== -->
+
+    <section class="sobre-novaflux">
+
+        <div class="sobre-contenido">
+
+            <h2>Sobre NovaFlux</h2>
+
+            <p class="sobre-intro">
+
+                NovaFlux es un proyecto de estudio independiente dedicado
+                al diseño, desarrollo y comercialización de videojuegos.
+                Queremos crear experiencias originales, entretenidas y
+                accesibles, combinando creatividad y tecnología.
+
+            </p>
+
+            <div class="sobre-grid">
+
+                <article class="sobre-card">
+
+                    <h3>NUESTRA FILOSOFÍA</h3>
+
+                    <p>
+                        Apostamos por la creatividad, las ideas originales
+                        y los videojuegos con personalidad propia.
+                        Queremos cuidar la calidad de nuestros proyectos
+                        y escuchar a nuestra comunidad.
+                    </p>
+
+                </article>
+
+
+                <article class="sobre-card">
+
+                    <h3>NUESTROS VIDEOJUEGOS</h3>
+
+                    <p>
+                        Trabajamos con diferentes géneros: exploración
+                        y mundo abierto, acción, aventuras y conducción
+                        arcade. Buscamos ofrecer experiencias variadas.
+                    </p>
+
+                </article>
+
+
+                <article class="sobre-card">
+
+                    <h3>NUESTRO OBJETIVO</h3>
+
+                    <p>
+                        Comenzar con proyectos independientes de menor
+                        escala, adquirir experiencia y desarrollar
+                        videojuegos cada vez más ambiciosos.
+                    </p>
+
+                </article>
+
+
+                <article class="sobre-card">
+
+                    <h3>NUESTRO FUTURO</h3>
+
+                    <p>
+                        Nuestro punto de partida es España, pero queremos
+                        crecer poco a poco y llegar a jugadores de
+                        diferentes partes del mundo.
+                    </p>
+
+                </article>
+
+            </div>
+
+
+            <!-- DATOS DE LA EMPRESA -->
+
+            <div class="sobre-datos">
+
+                <p>
+                    <span>Empresa</span>
+                    <strong>NovaFlux</strong>
+                </p>
+
+                <p>
+                    <span>Actividad</span>
+                    <strong>Desarrollo de videojuegos</strong>
+                </p>
+
+                <p>
+                    <span>Plataformas iniciales</span>
+                    <strong>PC y consolas</strong>
+                </p>
+
+                <p>
+                    <span>Responsable del proyecto</span>
+                    <strong>Antonio José Fernández Aránegas</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PIE DE PAGINA -->
+
+    <footer style="
+        font-family: 'Share Tech Mono', monospace;
+        background: #080010;
+        color: #d9a3ff;
+        text-align: center;
+        padding: 25px;
+        border-top: 2px solid #a020f0;
+        text-shadow: 0 0 10px #a020f0;
+    ">
+
+        <p>© 2026 NovaFlux - Todos los derechos reservados</p>
+
+        <p>Proyecto creado por Antonio José Fernández Aránegas</p>
+
+    </footer>
+
+    <!-- SISTEMA DE CUENTAS NOVAFLUX -->
+    <!-- El orden es importante: Supabase, configuración y después cuentas.js. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="cuentas.js" defer></script>
+
+</body>
+</html>

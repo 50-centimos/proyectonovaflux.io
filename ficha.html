@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaFlux | Ficha del videojuego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@400;700;900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08060b;color:#f1f1f1;font-family:'Anybody',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:url("filitafilosa.jpg") repeat;background-size:300px auto;opacity:.2;z-index:-1}
+header{text-align:center;padding:28px 15px;background:#050505e8;border-bottom:2px solid #9333ea}
+header img{width:90px;max-width:40%}
+header h1{font:900 clamp(23px,4vw,36px) 'Orbitron',sans-serif;color:#b897d6;margin-top:10px}
+.menu{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:16px;background:#050505}
+.menu a{color:#b897d6;text-decoration:none;padding:10px}
+.menu a:hover{color:white;background:#9333ea55}
+.contenedor{width:min(1050px,94%);margin:30px auto}
+.volver{display:inline-block;color:#d8b4fe;text-decoration:none;margin-bottom:18px}
+.hero{min-height:330px;border:1px solid #804ea1;border-radius:12px;overflow:hidden;background:#100b17;display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr)}
+.hero-imagen{min-height:330px;background:#07050a}
+.hero-imagen img{width:100%;height:100%;object-fit:contain;display:block}
+.hero-texto{padding:28px;display:flex;flex-direction:column;justify-content:center}
+.hero h2{font:900 clamp(24px,4vw,38px) 'Orbitron',sans-serif;color:#d8b4fe;line-height:1.3}
+.etiqueta{display:inline-block;align-self:flex-start;margin-top:15px;padding:7px 12px;border:1px solid #d8b4fe;border-radius:20px;color:#ead7ff}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.galeria figure{margin:0;background:#08060b;border:1px solid #58376f;border-radius:8px;overflow:hidden}.galeria img{width:100%;height:190px;object-fit:cover;display:block;cursor:zoom-in}.galeria figcaption{padding:9px;color:#d8b4fe;font-size:13px}.video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#050505;border:1px solid #58376f;border-radius:8px;overflow:hidden}.video-wrap iframe{width:100%;height:100%;border:0}.sin-video{color:#ccc;padding:18px;background:#1b1225;border-radius:8px}.bloque{background:#100b17f2;border:1px solid #804ea1;border-radius:10px;padding:24px;margin-top:20px}
+.bloque h2{font:700 20px 'Orbitron',sans-serif;color:#b897d6;margin-bottom:14px}
+.bloque p{color:#ddd;line-height:1.8;margin-bottom:9px}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dato{background:#1b1225;border:1px solid #58376f;border-radius:7px;padding:14px}
+.dato strong{display:block;color:#b897d6;margin-bottom:7px}
+.lista{padding-left:22px;line-height:2;color:#ddd}
+.precio{font:22px 'Share Tech Mono',monospace;color:#ead7ff}
+.boton{display:inline-block;margin:12px 8px 0 0;padding:12px 18px;border:1px solid #b897d6;border-radius:6px;background:#581c87;color:white;text-decoration:none;font-weight:bold}
+.boton:hover{background:#9333ea}
+footer{text-align:center;padding:23px;background:#000;color:#b897d6;margin-top:35px;border-top:1px solid #804ea1}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.hero-imagen{min-height:240px;height:240px}.datos{grid-template-columns:1fr}.hero-texto{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="limillaflux.gif" alt="Logo NovaFlux">
+  <h1>NovaFlux | Ficha del videojuego</h1>
+</header>
+<nav class="menu">
+  <a href="inicio.html">Inicio</a>
+  <a href="index.html">Nuestra Biblioteca</a>
+  <a href="Portadasderevistas.html">Galería de Videojuegos</a>
+  <a href="videojuegos.html">Taller de Diseño</a>
+  <a href="playlist.html">Sobre NovaFlux</a>
+</nav>
+<main class="contenedor">
+  <a class="volver" href="index.html">← Volver a la biblioteca</a>
+  <section class="hero">
+    <div class="hero-imagen"><img id="imagenJuego" alt=""></div>
+    <div class="hero-texto">
+      <h2 id="nombreJuego">Cargando...</h2>
+      <span class="etiqueta" id="anioJuego"></span>
+      <p id="generoHero" style="margin-top:16px;color:#ddd;line-height:1.7"></p>
+    </div>
+  </section>
+  <section class="bloque">
+    <h2>Descripción</h2>
+    <p id="descripcion"></p>
+  </section>
+  <section class="bloque" id="bloqueGaleria" style="display:none">
+    <h2>Galería de imágenes</h2>
+    <div class="galeria" id="galeriaJuego"></div>
+  </section>
+  <section class="bloque">
+    <h2>Tráiler</h2>
+    <div id="trailerJuego" class="sin-video">Tráiler no disponible todavía.</div>
+  </section>
+  <section class="bloque">
+    <h2>Información del videojuego</h2>
+    <div class="datos">
+      <div class="dato"><strong>Género</strong><span id="genero"></span></div>
+      <div class="dato"><strong>Plataformas</strong><span id="plataformas"></span></div>
+      <div class="dato"><strong>Modo de juego</strong><span id="modo"></span></div>
+      <div class="dato"><strong>Duración</strong><span id="duracion"></span></div>
+    </div>
+  </section>
+  <section class="bloque">
+    <h2>Características principales</h2>
+    <ul class="lista" id="detalles"></ul>
+  </section>
+  <section class="bloque">
+    <h2>Precio orientativo del catálogo</h2>
+    <p class="precio" id="precio"></p>
+    <p>Importes de muestra para el catálogo de NovaFlux; no representan necesariamente el precio actual de venta del juego.</p>
+    <a class="boton" href="index.html">Volver a la biblioteca</a>
+    <a class="boton" id="enlaceTaller" href="videojuegos.html" style="display:none">Ir al Taller de Diseño</a>
+  </section>
+</main>
+<footer>NovaFlux — De todo un poco.</footer>
+<script src="juegos.js"></script>
+<script src="ficha.js"></script>
+</body>
+</html>

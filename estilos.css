@@ -1,0 +1,1077 @@
+
+/* =========================================
+   FUENTES
+========================================= */
+
+@import url('https://cdn.cursors-4u.net/cursors/animated/sym53-116d7ac3-32.css');
+@import url('https://fonts.googleapis.com/css2?family=Anybody&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap');
+
+
+/* =========================================
+   RESET GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   COLORES NOVAFLUX - MORADO
+========================================= */
+
+:root {
+    --verde-opel: #b897d6;
+    --verde-lima: #9e7eb1;
+    --verde-claro: #6e3197;
+    --blanco-verde: #f1f1f1;
+    --verde-oscuro: #804ea1;
+
+    --morado-principal: #b897d6;
+    --morado-secundario: #9333ea;
+    --morado-oscuro: #581c87;
+    --morado-claro: #e9d5ff;
+}
+
+
+/* =========================================
+   FONDO PRINCIPAL GENERAL
+========================================= */
+
+body {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+
+    background-color: #000000;
+    color: var(--verde-lima);
+    font-family: 'Anybody', cursive;
+
+    text-shadow:
+        0 0 5px var(--verde-oscuro),
+        0 0 10px var(--verde-opel),
+        0 0 20px rgba(128, 78, 161, 0.35);
+}
+
+
+/* =========================================
+   FONDO ANIMADO YIN-YANG
+========================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("filitafilosa.jpg");
+    background-repeat: repeat;
+    background-position: 0 0;
+    background-size: 350px auto;
+
+    opacity: 0.25;
+
+    animation: moverYinYang 25s linear infinite;
+
+    pointer-events: none;
+    will-change: background-position;
+}
+
+/* Contenido por delante del fondo */
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes moverYinYang {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 350px 0;
+    }
+}
+
+
+/* =========================================
+   TÍTULOS Y DESCRIPCIONES DE LOS JUEGOS
+========================================= */
+
+main article h2,
+main article .contenido,
+main article .contenido p,
+main article .contenido span,
+main article .contenido strong,
+main article .contenido em {
+    color: #FFFFFF !important;
+
+    text-shadow:
+        0 0 3px rgba(255, 255, 255, 0.35),
+        0 0 7px rgba(255, 255, 255, 0.15) !important;
+}
+
+
+/* =========================================
+   HEADER GENERAL
+========================================= */
+
+header {
+    text-align: center;
+    padding: 60px;
+
+    background-color: rgba(0, 0, 0, 0.65);
+    color: var(--blanco-verde);
+
+    text-shadow:
+        0 0 4px var(--verde-claro),
+        0 0 10px rgba(128, 78, 161, 0.45);
+}
+
+header h1 {
+    font-size: 2.5em;
+}
+
+
+/* =========================================
+   NAVEGACIÓN GENERAL
+========================================= */
+
+nav {
+    background-color: rgba(0, 0, 0, 0.90);
+    color: var(--verde-lima);
+    text-align: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--verde-lima);
+    padding: 15px 20px;
+    display: inline-block;
+
+    text-shadow:
+        0 0 4px var(--verde-oscuro),
+        0 0 8px var(--verde-opel);
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: var(--blanco-verde);
+
+    text-shadow:
+        0 0 5px var(--verde-claro),
+        0 0 12px var(--verde-opel);
+}
+
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+main {
+    background-color: transparent;
+}
+
+main article {
+    padding: 20px 0;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================
+   TÍTULOS DE LOS ARTÍCULOS
+========================================= */
+
+main article h2 {
+    width: 40%;
+    min-width: 400px;
+
+    background-color: rgba(0, 0, 0, 0.90);
+    padding: 20px;
+
+    color: var(--blanco-verde);
+
+    text-shadow:
+        0 0 3px var(--verde-claro),
+        0 0 8px rgba(128, 78, 161, 0.45);
+}
+
+
+/* =========================================
+   CONTENIDO DE LOS ARTÍCULOS
+========================================= */
+
+main article .contenido {
+    padding: 30px;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   IMÁGENES DE LOS ARTÍCULOS
+========================================= */
+
+main article img {
+    width: 40%;
+    min-width: 100px;
+    max-width: 300px;
+
+    margin-right: 20px;
+    float: left;
+}
+
+
+/* =========================================
+   PÁRRAFOS
+========================================= */
+
+main article p {
+    margin-top: 20px;
+    line-height: 25px;
+
+    color: var(--verde-lima);
+
+    text-shadow:
+        0 0 4px var(--verde-oscuro),
+        0 0 8px rgba(128, 78, 161, 0.4);
+}
+
+
+/* =========================================
+   INFORMACIÓN
+========================================= */
+
+main .info {
+    background-color: rgba(0, 0, 0, 0.75);
+    text-align: center;
+    font-weight: bolder;
+    color: var(--verde-lima);
+}
+
+main .info p {
+    padding: 40px 20% 0;
+    line-height: 20px;
+}
+
+main .info img {
+    width: 20%;
+    max-width: 200px;
+    margin-bottom: -20px;
+}
+
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+footer {
+    background-color: rgba(0, 0, 0, 0.90);
+    color: var(--verde-lima);
+
+    text-align: center;
+    padding: 15px;
+
+    text-shadow:
+        0 0 4px var(--verde-oscuro),
+        0 0 8px var(--verde-opel);
+}
+
+
+/* =========================================
+   CONTENEDORES
+========================================= */
+
+.contenedor {
+    display: flex;
+    gap: 20px;
+}
+
+.columna {
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 15px;
+}
+
+
+/* =========================================
+   BANNER DE MARCAS Y REVISTAS
+========================================= */
+
+.contenedor-marcas {
+    background-color: rgba(0, 0, 0, 0.85);
+
+    padding: 25px 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    gap: 3vw;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.contenedor-marcas img {
+    height: 50px;
+    width: auto;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   GALERÍA DE EXPOSICIÓN
+========================================= */
+
+.galeria-exposicion {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 40px;
+    padding: 40px;
+
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+
+/* =========================================
+   CUADROS DE LA GALERÍA
+========================================= */
+
+.cuadro {
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.90);
+
+    padding: 15px;
+    border-radius: 4px;
+
+    box-shadow:
+        0 0 10px rgba(128, 78, 161, 0.25),
+        0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =========================================
+   IMÁGENES DE LA GALERÍA
+========================================= */
+
+.cuadro img {
+    width: 100%;
+    height: 280px;
+
+    object-fit: contain;
+    background-color: #000000;
+}
+
+
+/* =========================================
+   TEXTOS DE LA GALERÍA
+========================================= */
+
+.cuadro figcaption {
+    margin-top: 15px;
+
+    color: var(--verde-lima);
+    font-family: 'Anybody', cursive;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 4px var(--verde-oscuro),
+        0 0 8px var(--verde-opel);
+}
+
+
+/* =========================================
+   GALERÍA DE CAPTURAS DE VIDEOJUEGOS
+========================================= */
+
+.galeria-juegos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 20px;
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.juego-galeria {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 22px 22px 40px;
+
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(184, 151, 214, 0.5);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.45);
+}
+
+.juego-galeria h2 {
+    width: auto;
+    min-width: 0;
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: var(--blanco-verde);
+}
+
+.juego-galeria p {
+    margin: 15px 0;
+    line-height: 1.7;
+}
+
+.capturas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.captura {
+    display: block;
+    width: 100%;
+    height: 175px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--verde-opel);
+    background-color: #080808;
+    cursor: pointer;
+}
+
+.captura img {
+    display: block;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: 100% !important;
+    margin: 0 !important;
+
+    float: none !important;
+
+    object-fit: cover;
+    object-position: center center;
+
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.captura:hover img {
+    transform: scale(1.045);
+    filter: brightness(1.15);
+}
+
+
+/* =========================================
+   TRANSPARENCIA PARA VER EL FONDO
+========================================= */
+
+article,
+.contenido {
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================
+   AJUSTES GENERALES PARA MÓVILES
+========================================= */
+
+@media (max-width: 600px) {
+    header {
+        padding: 35px 15px;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .galeria-juegos {
+        padding: 20px 10px;
+    }
+
+    .juego-galeria {
+        padding: 15px 15px 30px;
+    }
+
+    .capturas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .captura {
+        height: 200px;
+    }
+
+    .contenedor {
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================
+   TALLER DE DISEÑO - FONDO DIVIDIDO
+   SOLO VIDEOJUEGOS.HTML
+========================================= */
+
+body:has(.cabecera-juegos) {
+    background-color: #050b10;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 8, 20, 0.55),
+            rgba(0, 8, 20, 0.65)
+        ),
+        url("eclipse\ sypder.jpg"),
+        url("dc-design-tornado-concept_001.jpeg");
+
+    background-size:
+        100% 100%,
+        50% 100vh,
+        50% 100vh;
+
+    background-position:
+        center,
+        left center,
+        right center;
+
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: #ffffff;
+    font-family: 'Share Tech Mono', monospace;
+    text-shadow: none;
+}
+
+
+/* =========================================
+   BANNER DEL TALLER
+========================================= */
+
+body:has(.cabecera-juegos) .cabecera-juegos {
+    text-align: center;
+    padding: 65px 20px;
+
+    background:
+        linear-gradient(
+            rgba(0, 10, 25, 0.35),
+            rgba(0, 10, 25, 0.75)
+        ),
+        url('img/eclipseportada.gif') center 30% / cover no-repeat;
+
+    border-bottom: 3px solid #b897d6;
+
+    box-shadow:
+        0 0 15px #b897d6,
+        0 0 30px rgba(184, 151, 214, 0.35);
+
+    color: #ffffff;
+}
+
+body:has(.cabecera-juegos) .cabecera-juegos h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #ffffff;
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 8px #b897d6,
+        0 0 20px #9333ea,
+        3px 3px #000000;
+
+    margin: 0;
+}
+
+body:has(.cabecera-juegos) .cabecera-juegos p {
+    color: #e9d5ff;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    text-shadow: 0 0 10px #b897d6;
+}
+
+
+/* =========================================
+   NAVEGACIÓN DEL TALLER
+========================================= */
+
+body:has(.cabecera-juegos) nav {
+    background: rgba(0, 5, 12, 0.95);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 2px solid #b897d6;
+}
+
+body:has(.cabecera-juegos) nav a {
+    display: inline-block;
+    padding: 10px 18px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: .9rem;
+    text-shadow: none;
+    transition: .2s;
+}
+
+body:has(.cabecera-juegos) nav a:hover,
+body:has(.cabecera-juegos) nav a.active {
+    color: #d8b4fe;
+    text-shadow: 0 0 10px #b897d6;
+}
+
+
+/* =========================================
+   INTRODUCCIÓN DEL TALLER
+========================================= */
+
+body:has(.cabecera-juegos) .introduccion {
+    max-width: 1000px;
+    margin: 40px auto 25px;
+    padding: 25px 20px;
+    text-align: center;
+
+    background: rgba(0, 8, 18, 0.75);
+    border: 1px solid rgba(184, 151, 214, 0.45);
+    border-radius: 8px;
+}
+
+body:has(.cabecera-juegos) .introduccion h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #b897d6;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    text-shadow: 0 0 10px rgba(184, 151, 214, 0.7);
+}
+
+body:has(.cabecera-juegos) .introduccion p {
+    color: #ffffff;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   TALLER Y HERRAMIENTAS
+========================================= */
+
+body:has(.cabecera-juegos) .taller {
+    max-width: 1250px;
+    margin: 0 auto 55px;
+    padding: 20px;
+}
+
+body:has(.cabecera-juegos) .taller-contenedor {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+body:has(.cabecera-juegos) .herramientas {
+    background: rgba(0, 12, 22, 0.95);
+    border: 1px solid #b897d6;
+    box-shadow: 0 0 12px rgba(184, 151, 214, 0.2);
+    padding: 22px;
+}
+
+body:has(.cabecera-juegos) .herramientas h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #b897d6;
+    font-size: 1rem;
+    margin: 0 0 20px;
+    text-shadow: 0 0 8px #b897d6;
+}
+
+body:has(.cabecera-juegos) .grupo-herramienta {
+    margin-bottom: 22px;
+}
+
+body:has(.cabecera-juegos) .grupo-herramienta label {
+    display: block;
+    color: #ffffff;
+    margin-bottom: 9px;
+}
+
+body:has(.cabecera-juegos) input[type="color"] {
+    width: 100%;
+    height: 43px;
+    padding: 3px;
+    background: #080808;
+    border: 1px solid #b897d6;
+    cursor: pointer;
+}
+
+body:has(.cabecera-juegos) input[type="range"] {
+    width: 100%;
+    accent-color: #b897d6;
+    cursor: pointer;
+}
+
+body:has(.cabecera-juegos) .valor-pincel {
+    color: #d8b4fe;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   BOTONES DEL TALLER
+========================================= */
+
+body:has(.cabecera-juegos) .boton-herramienta {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+
+    background: #130b1b;
+    color: #ffffff;
+    border: 1px solid #b897d6;
+
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: .2s;
+}
+
+body:has(.cabecera-juegos) .boton-herramienta:hover,
+body:has(.cabecera-juegos) .boton-herramienta.activo {
+    background: #9333ea;
+    color: #ffffff;
+    box-shadow: 0 0 12px #b897d6;
+}
+
+/* Botón específico para importar imágenes */
+
+body:has(.cabecera-juegos) #importarImagen {
+    border: 1px solid #b897d6;
+    color: #e9d5ff;
+    background: #130b1b;
+}
+
+body:has(.cabecera-juegos) #importarImagen:hover {
+    background: #9333ea;
+    color: #ffffff;
+    box-shadow: 0 0 14px #b897d6;
+}
+
+/* Botón descargar */
+
+body:has(.cabecera-juegos) .boton-descargar {
+    background: #9333ea;
+    color: #ffffff;
+    border: none;
+    font-weight: bold;
+}
+
+body:has(.cabecera-juegos) .boton-descargar:hover {
+    background: #b897d6;
+    color: #170b20;
+}
+
+
+/* =========================================
+   LIENZO
+========================================= */
+
+body:has(.cabecera-juegos) .zona-dibujo {
+    min-width: 0;
+    background: rgba(0, 12, 22, 0.95);
+    border: 1px solid #b897d6;
+    padding: 18px;
+    box-shadow: 0 0 12px rgba(184, 151, 214, 0.2);
+}
+
+body:has(.cabecera-juegos) .zona-dibujo h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #b897d6;
+    font-size: 1rem;
+    margin: 0 0 15px;
+    text-shadow: 0 0 8px #b897d6;
+}
+
+body:has(.cabecera-juegos) .lienzo-fondo {
+    background:
+        linear-gradient(45deg, #292929 25%, transparent 25%),
+        linear-gradient(-45deg, #292929 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #292929 75%),
+        linear-gradient(-45deg, transparent 75%, #292929 75%);
+
+    background-size: 24px 24px;
+    background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    background-color: #202020;
+    border: 2px solid #b897d6;
+    width: 100%;
+    overflow: hidden;
+}
+
+body:has(.cabecera-juegos) #lienzo {
+    display: block;
+    width: 100%;
+    height: 500px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+body:has(.cabecera-juegos) .aviso-lienzo {
+    color: #e9d5ff;
+    font-size: .85rem;
+    text-align: center;
+    margin: 12px 0 0;
+}
+
+
+/* =========================================
+   OLYMPIC IMPORTS
+========================================= */
+
+body:has(.cabecera-juegos) .olympic {
+    max-width: 1050px;
+    margin: 0 auto 50px;
+    padding: 35px 25px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(20, 10, 30, 0.96),
+        rgba(48, 20, 70, 0.96)
+    );
+
+    border: 1px solid #b897d6;
+    box-shadow: 0 0 18px rgba(184, 151, 214, 0.2);
+    text-align: center;
+}
+
+body:has(.cabecera-juegos) .olympic h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #b897d6;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    text-shadow: 0 0 10px #b897d6;
+}
+
+body:has(.cabecera-juegos) .olympic p {
+    color: #ffffff;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+body:has(.cabecera-juegos) .olympic strong {
+    color: #e9d5ff;
+}
+
+
+/* =========================================
+   PIE DEL TALLER
+========================================= */
+
+body:has(.cabecera-juegos) footer {
+    background: rgba(0, 5, 12, 0.95);
+    border-top: 2px solid #b897d6;
+    padding: 25px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+body:has(.cabecera-juegos) footer h3 {
+    color: #b897d6;
+    font-size: .9rem;
+    margin-top: 10px;
+    text-shadow: 0 0 8px #b897d6;
+}
+
+
+/* =========================================
+   CARRITO DEL TALLER
+========================================= */
+
+body:has(.cabecera-juegos) .carrito-flotante {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 9999;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+body:has(.cabecera-juegos) .carrito-boton {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #b897d6;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.95);
+    color: #ffffff;
+    font-size: 25px;
+    cursor: pointer;
+
+    box-shadow: 0 0 12px rgba(184, 151, 214, 0.6);
+}
+
+body:has(.cabecera-juegos) .carrito-contador {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 21px;
+    height: 21px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+    background: #b897d6;
+    color: #000000;
+    border: 1px solid #ffffff;
+    font: 700 12px Arial, sans-serif;
+}
+
+body:has(.cabecera-juegos) .carrito-panel {
+    display: none;
+    position: absolute;
+    top: 62px;
+    right: 0;
+    width: min(350px, calc(100vw - 30px));
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 18px;
+
+    border: 1px solid #b897d6;
+    border-radius: 10px;
+    background: rgba(15, 5, 22, 0.97);
+    color: #ffffff;
+
+    box-shadow: 0 0 15px rgba(184, 151, 214, 0.3);
+}
+
+body:has(.cabecera-juegos) .carrito-panel.abierto {
+    display: block;
+}
+
+body:has(.cabecera-juegos) .carrito-panel h2 {
+    margin: 0 0 14px;
+    color: #b897d6;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+}
+
+body:has(.cabecera-juegos) .carrito-panel [data-cart-items] {
+    display: grid;
+    gap: 10px;
+}
+
+body:has(.cabecera-juegos) .carrito-panel .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(184, 151, 214, 0.3);
+    font-size: 13px;
+}
+
+body:has(.cabecera-juegos) .carrito-panel [data-cart-remove] {
+    border: 1px solid #b897d6;
+    border-radius: 5px;
+    padding: 5px 8px;
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+body:has(.cabecera-juegos) .carrito-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #b897d6;
+    color: #e9d5ff;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   RESPONSIVE DEL TALLER
+========================================= */
+
+@media (max-width: 800px) {
+    body:has(.cabecera-juegos) .taller-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(.cabecera-juegos) #lienzo {
+        height: 400px;
+    }
+
+    body:has(.cabecera-juegos) main {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.cabecera-juegos) .cabecera-juegos {
+        padding: 35px 15px;
+    }
+
+    body:has(.cabecera-juegos) nav a {
+        padding: 8px;
+        font-size: .75rem;
+    }
+
+    body:has(.cabecera-juegos) .carrito-flotante {
+        top: 12px;
+        right: 12px;
+    }
+
+    body:has(.cabecera-juegos) .carrito-boton {
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
+    }
+
+    body:has(.cabecera-juegos) #lienzo {
+        height: 330px;
+    }
+
+    body:has(.cabecera-juegos) .taller {
+        padding: 12px;
+    }
+
+    body:has(.cabecera-juegos) .olympic {
+        margin: 0 12px 35px;
+        padding: 25px 15px;
+    }
+
+    body:has(.cabecera-juegos) .introduccion {
+        margin: 25px 12px;
+    }
+
+    body:has(.cabecera-juegos) {
+        background-attachment: scroll;
+        background-size:
+            100% 100%,
+            50% 100vh,
+            50% 100vh;
+    }
+}
+
+
+/* =========================================
+   FIN DEL CSS NOVAFLUX
+========================================= */
