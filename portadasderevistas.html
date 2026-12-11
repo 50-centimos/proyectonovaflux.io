@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de videojuegos - NovaFlux</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #1a1a1a;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.5)), url('sukigif.gif') no-repeat center center/cover;
+            padding: 50px 20px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            width: 100%;
+            display: block;
+        }
+
+        header img {
+            filter: drop-shadow(0 0 10px rgba(255,12,136,.8));
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            color: #ff69b4;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-style: italic;
+            text-shadow: 2px 2px 0 #000, 0 0 12px #ff1493;
+            margin: 5px 0;
+        }
+
+        header h1 {
+            color: #fff;
+            font-size: clamp(1.7rem, 5vw, 3rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #000, 0 0 25px #ff1493, 0 0 10px #ff69b4;
+            margin: 10px 0 0;
+        }
+
+        nav {
+            background: #000 !important;
+            padding: 15px 0 !important;
+            text-align: center !important;
+            border-bottom: 2px solid #333 !important;
+            width: 100% !important;
+            display: block !important;
+            position: relative !important;
+        }
+
+        nav a {
+            color: #fff !important;
+            text-decoration: none !important;
+            padding: 10px 20px !important;
+            font-weight: bold !important;
+            text-transform: uppercase !important;
+            font-size: .9rem !important;
+            letter-spacing: 1px !important;
+            display: inline-block !important;
+        }
+
+        nav a:hover, nav a.active {
+            color: #ff1493 !important;
+        }
+
+        .galeria-juegos {
+            padding: 38px 20px;
+            background: #222;
+        }
+
+        .juego-galeria {
+            max-width: 1200px;
+            margin: 0 auto 42px;
+            padding: 22px;
+            background: #111;
+            border: 1px solid rgba(255,20,147,.35);
+            box-shadow: 0 5px 18px rgba(0,0,0,.45);
+        }
+
+        .juego-galeria h2 {
+            color: #ff69b4;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255,20,147,.55);
+        }
+
+        .juego-galeria p {
+            color: #eee;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .capturas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .captura {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 1px solid #6d3152;
+            background: #080808;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .captura img {
+            display: block;
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            transition: transform .25s ease, filter .25s ease;
+        }
+
+        .captura:hover img {
+            transform: scale(1.045);
+            filter: brightness(1.15);
+        }
+
+        .texto-final {
+            text-align: center;
+            font-style: italic;
+            color: #fff;
+            margin: 0 0 20px;
+            padding: 0 20px;
+        }
+
+        /* CARRITO FLOTANTE */
+        .carrito-flotante {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 9999;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .carrito-boton {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ff69b4;
+            border-radius: 50%;
+            background: rgba(0,0,0,.94);
+            color: #fff;
+            font-size: 25px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #ff1493, 0 0 20px rgba(255,20,147,.45);
+        }
+
+        .carrito-contador {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: #ff69b4;
+            color: #16000b;
+            border: 1px solid #fff;
+            font: 700 12px Arial,sans-serif;
+        }
+
+        .carrito-panel {
+            display: none;
+            position: absolute;
+            top: 62px;
+            right: 0;
+            width: min(350px, calc(100vw - 30px));
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 18px;
+            border: 1px solid #ff69b4;
+            border-radius: 10px;
+            background: rgba(0,0,0,.97);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255,20,147,.4);
+        }
+
+        .carrito-panel.abierto {
+            display: block;
+        }
+
+        .carrito-panel h2 {
+            margin: 0 0 14px;
+            color: #ff69b4;
+            font-family: 'Orbitron',sans-serif;
+            font-size: 17px;
+        }
+
+        .carrito-panel [data-cart-items] {
+            display: grid;
+            gap: 10px;
+        }
+
+        .carrito-panel .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255,105,180,.3);
+            font-size: 13px;
+        }
+
+        .carrito-panel [data-cart-remove] {
+            border: 1px solid #ff69b4;
+            border-radius: 5px;
+            padding: 5px 8px;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .carrito-panel [data-cart-remove]:hover {
+            background: #642044;
+        }
+
+        .carrito-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #ff69b4;
+            color: #ffb6d9;
+            font-weight: bold;
+        }
+
+        /* SPONSORS AGRANDADOS */
+        .contenedor-marcas {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .marcas-fondo {
+            background: url('sukii.gif') no-repeat center center/cover;
+            padding: 35px 25px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        .marcas-fondo img {
+            width: auto;
+            max-width: 190px;
+            height: 95px;
+            object-fit: contain;
+            display: block;
+            transition: transform .25s ease, filter .25s ease;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,.25));
+        }
+
+        .marcas-fondo img:hover {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 9px rgba(255,105,180,.8));
+        }
+
+        /* VISOR A PANTALLA COMPLETA */
+        .visor {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(0,0,0,.96);
+            align-items: center;
+            justify-content: center;
+            padding: 65px 70px;
+        }
+
+        .visor.abierto {
+            display: flex;
+        }
+
+        .visor img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            box-shadow: 0 0 25px rgba(255,20,147,.25);
+        }
+
+        .visor-cerrar, .visor-flecha {
+            position: absolute;
+            border: 1px solid #ff69b4;
+            background: rgba(0,0,0,.75);
+            color: #fff;
+            cursor: pointer;
+            font-family: Arial,sans-serif;
+        }
+
+        .visor-cerrar {
+            top: 18px;
+            right: 22px;
+            font-size: 32px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+        }
+
+        .visor-flecha {
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 38px;
+            width: 48px;
+            height: 64px;
+        }
+
+        .visor-anterior { left: 15px; }
+        .visor-siguiente { right: 15px; }
+
+        .visor-contador {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .visor-cerrar:hover, .visor-flecha:hover {
+            background: #8d1453;
+        }
+
+        .visor[hidden] {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .carrito-flotante {
+                top: 12px;
+                right: 12px;
+            }
+
+            .carrito-boton {
+                width: 46px;
+                height: 46px;
+                font-size: 22px;
+            }
+
+            .visor {
+                padding: 65px 48px;
+            }
+
+            .visor-flecha {
+                width: 38px;
+                font-size: 30px;
+            }
+
+            .visor-anterior { left: 5px; }
+            .visor-siguiente { right: 5px; }
+
+            .juego-galeria {
+                padding: 16px;
+            }
+
+            .marcas-fondo {
+                gap: 25px;
+                padding: 30px 15px;
+            }
+
+            .marcas-fondo img {
+                max-width: 135px;
+                height: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CARRITO FLOTANTE -->
+    <div class="carrito-flotante">
+        <button class="carrito-boton" id="abrirCarrito" type="button"
+            aria-label="Abrir carrito" aria-expanded="false"
+            aria-controls="panelCarrito">
+            🛒
+            <span class="carrito-contador" data-cart-count>0</span>
+        </button>
+
+        <section class="carrito-panel" id="panelCarrito" aria-label="Carrito de la compra">
+            <h2>Tu carrito</h2>
+            <div data-cart-items>
+                <p>El carrito está vacío.</p>
+            </div>
+            <div class="carrito-total">
+                <span>Total:</span>
+                <span data-cart-total>0,00 €</span>
+            </div>
+        </section>
+    </div>
+
+    <header>
+        <img src="yingyang.png" alt="Logo NovaFlux" width="100">
+        <h2>CAPTURAS</h2>
+        <h1>Galería de videojuegos</h1>
+    </header>
+
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="index.html">Nuestra Biblioteca</a>
+        <a href="Portadasderevistas.html" class="active">Galería de videojuegos</a>
+        <a href="videojuegos.html">Taller de Diseño</a>
+        <a href="playlist.html">Sobre NovaFlux</a>
+    </nav>
+
+    <main>
+        <section class="galeria-juegos">
+
+            <article class="juego-galeria">
+                <h2>True Crime: Streets Of L.A</h2>
+                <p>True Crime: Streets of LA es un juego de acción en mundo abierto donde juegas como Nick Kang, un policía rebelde y experto en artes marciales que es reclutado por una unidad secreta de Los Ángeles. Tu misión es detener una guerra de bandas entre las Tríadas chinas y la mafia rusa, mientras investigas la misteriosa desaparición de tu propio padre.</p>
+
+                <div class="capturas-grid">
+                    <button class="captura" type="button" data-galeria="juego1" data-indice="0"><img src="truecrimee.jpg" alt="Captura 1 del videojuego 1"></button>
+                    <button class="captura" type="button" data-galeria="juego1" data-indice="1"><img src="penecrime.jpg" alt="Captura 2 del videojuego 1"></button>
+                    <button class="captura" type="button" data-galeria="juego1" data-indice="2"><img src="shelbyy.jpg" alt="Captura 3 del videojuego 1"></button>
+                </div>
+            </article>
+
+            <article class="juego-galeria">
+                <h2>Olympic Imports: Domina la ciudad</h2>
+                <p>Lo que empieza en la ciudad se decide en los cañones. Need for Speed Carbono te sumerge en las carreras callejeras más peligrosas y emocionantes del mundo. Tú y tu equipo tendréis que correr en una guerra sin tregua por el dominio de la ciudad, arriesgándolo todo para conquistar barrio a barrio los territorios rivales. A medida que la policía intensifica su búsqueda, la guerra se traslada al cañón, donde territorios y reputaciones pueden perderse en cada curva.</p>
+
+                <div class="capturas-grid">
+                    <button class="captura" type="button" data-galeria="juego2" data-indice="0"><img src="heights.jpg" alt="Captura 1 del videojuego 2"></button>
+                    <button class="captura" type="button" data-galeria="juego2" data-indice="1"><img src="miq1y5cinyaf1.jpeg" alt="Captura 2 del videojuego 2"></button>
+                    <button class="captura" type="button" data-galeria="juego2" data-indice="2"><img src="carbon.jpg" alt="Captura 3 del videojuego 2"></button>
+                </div>
+            </article>
+
+            <article class="juego-galeria">
+                <h2>Bodycam</h2>
+                <p>A diferencia de los shooters tradicionales, Bodycam no cuenta con una campaña narrativa tradicional ni con una historia lineal. Su premisa se centra en ofrecer una experiencia de combate militar y táctico hiperrealista simulada desde la perspectiva de una cámara corporal (bodycam) que llevan los agentes en su uniforme.</p>
+
+                <div class="capturas-grid">
+                    <button class="captura" type="button" data-galeria="juego3" data-indice="0"><img src="bcam.jpg" alt="Captura 1 del videojuego 3"></button>
+                    <button class="captura" type="button" data-galeria="juego3" data-indice="1"><img src="miedoeh.jpg" alt="Captura 2 del videojuego 3"></button>
+                    <button class="captura" type="button" data-galeria="juego3" data-indice="2"><img src="ojitoeh.jpg" alt="Captura 3 del videojuego 3"></button>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="info" style="margin-top: 40px; padding: 0; background: none;">
+            <p class="texto-final">Cada juego es una experiencia única.</p>
+
+            <div class="contenedor-marcas">
+                <div class="marcas-fondo">
+                    <img src="AEM-Advanced-Engine-Management-Logo.png" alt="AEM">
+                    <img src="OPTION-90s.jpg" alt="Option">
+                    <img src="super-street-logo-blk-bgd-edited-1.png" alt="Super Street">
+                    <img src="inthepaint.png" alt="DUB">
+                    <img src="kochrecords.jpg" alt="Chrom & Flammen">
+                    <img src="puma.png" alt="Puma">
+                    <img src="ImportTuner-Logo.png" alt="Import Tuner">
+                    <img src="motorola-one.gif" alt="Motorola">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>"Si no cambias de dirección, puedes terminar exactamente donde comenzaste."</p>
+        <h3>Lao Tzu - 571 a. C. al 471 a. C.</h3>
+    </footer>
+
+    <!-- VISOR DE IMÁGENES A PANTALLA COMPLETA -->
+    <div class="visor" id="visor" role="dialog" aria-modal="true"
+        aria-label="Visor de capturas" hidden>
+
+        <button class="visor-cerrar" id="cerrarVisor" type="button" aria-label="Cerrar">×</button>
+        <button class="visor-flecha visor-anterior" id="imagenAnterior" type="button" aria-label="Imagen anterior">‹</button>
+        <img id="imagenGrande" src="" alt="Captura ampliada">
+        <button class="visor-flecha visor-siguiente" id="imagenSiguiente" type="button" aria-label="Imagen siguiente">›</button>
+        <div class="visor-contador" id="visorContador"></div>
+    </div>
+
+    <!-- MISMO JAVASCRIPT DEL CARRITO QUE EN INDEX.HTML -->
+    <script src="carrito.js" defer></script>
+
+    <script>
+        // DESPLEGABLE DEL CARRITO
+        document.addEventListener('DOMContentLoaded', function () {
+            const botonCarrito = document.getElementById('abrirCarrito');
+            const panelCarrito = document.getElementById('panelCarrito');
+
+            botonCarrito.addEventListener('click', function () {
+                const abierto = panelCarrito.classList.toggle('abierto');
+                botonCarrito.setAttribute('aria-expanded', String(abierto));
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.carrito-flotante')) {
+                    panelCarrito.classList.remove('abierto');
+                    botonCarrito.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // GALERÍAS DE IMÁGENES
+        const galerias = {};
+
+        document.querySelectorAll('.captura').forEach(function (boton) {
+            const nombreGaleria = boton.dataset.galeria;
+
+            if (!galerias[nombreGaleria]) {
+                galerias[nombreGaleria] = [];
+            }
+
+            galerias[nombreGaleria].push(boton.querySelector('img').src);
+        });
+
+        const visor = document.getElementById('visor');
+        const imagenGrande = document.getElementById('imagenGrande');
+        const visorContador = document.getElementById('visorContador');
+
+        let galeriaActual = [];
+        let indiceActual = 0;
+
+        function mostrarImagen() {
+            if (!galeriaActual.length) return;
+
+            imagenGrande.src = galeriaActual[indiceActual];
+            visorContador.textContent =
+                (indiceActual + 1) + ' / ' + galeriaActual.length;
+        }
+
+        document.querySelectorAll('.captura').forEach(function (boton) {
+            boton.addEventListener('click', function () {
+                galeriaActual = galerias[boton.dataset.galeria];
+                indiceActual = Number(boton.dataset.indice) || 0;
+
+                mostrarImagen();
+
+                visor.hidden = false;
+                visor.classList.add('abierto');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function cerrarVisor() {
+            visor.classList.remove('abierto');
+            visor.hidden = true;
+            document.body.style.overflow = '';
+        }
+
+        function moverImagen(direccion) {
+            if (!galeriaActual.length) return;
+
+            indiceActual =
+                (indiceActual + direccion + galeriaActual.length) % galeriaActual.length;
+
+            mostrarImagen();
+        }
+
+        document.getElementById('cerrarVisor')
+            .addEventListener('click', cerrarVisor);
+
+        document.getElementById('imagenAnterior')
+            .addEventListener('click', function () {
+                moverImagen(-1);
+            });
+
+        document.getElementById('imagenSiguiente')
+            .addEventListener('click', function () {
+                moverImagen(1);
+            });
+
+        visor.addEventListener('click', function (event) {
+            if (event.target === visor) {
+                cerrarVisor();
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (visor.hidden) return;
+
+            if (event.key === 'Escape') cerrarVisor();
+            if (event.key === 'ArrowLeft') moverImagen(-1);
+            if (event.key === 'ArrowRight') moverImagen(1);
+        });
+    </script>
+
+</body>
+</html>

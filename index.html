@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaFlux | Nuestra Biblioteca</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@400;700;900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #08060b;
+    color: #f1f1f1;
+    font-family: 'Anybody', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("filitafilosa.jpg");
+    background-repeat: repeat;
+    background-size: 300px auto;
+    background-position: 0 center;
+    opacity: 0.2;
+    z-index: 0;
+    pointer-events: none;
+    animation: moverYinYang 25s linear infinite;
+}
+
+@keyframes moverYinYang {
+    from { background-position: 0 center; }
+    to { background-position: 300px center; }
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* CABECERA */
+
+header {
+    text-align: center;
+    padding: 32px 15px 25px;
+    background: #050505e8;
+    border-bottom: 2px solid #9333ea;
+}
+
+header img {
+    width: 105px;
+    max-width: 40%;
+    object-fit: contain;
+}
+
+header h2 {
+    font: 700 24px 'Orbitron', sans-serif;
+    color: #b897d6;
+    margin-top: 12px;
+}
+
+header h1 {
+    font: 900 clamp(24px, 4vw, 40px) 'Orbitron', sans-serif;
+    margin-top: 10px;
+    text-shadow: 0 0 15px #9333ea;
+}
+
+/* CARRITO */
+
+.zona-carrito {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    z-index: 5;
+}
+
+.enlace-carrito {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border: 1px solid #b897d6;
+    border-radius: 8px;
+    background: #21132f;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.enlace-carrito:hover {
+    background: #9333ea;
+    box-shadow: 0 0 15px #9333ea80;
+}
+
+.contador-carrito {
+    background: #9333ea;
+    color: white;
+    border-radius: 50%;
+    min-width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+/* MENÚ */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 17px;
+    background: #050505;
+}
+
+.menu a {
+    color: #b897d6;
+    text-decoration: none;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+}
+
+.menu a:hover {
+    border-color: #b897d6;
+    background: #9333ea30;
+    color: white;
+}
+
+/* INTRODUCCIÓN */
+
+.intro {
+    text-align: center;
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 20px;
+}
+
+.intro h2 {
+    font: 700 26px 'Orbitron', sans-serif;
+    color: #b897d6;
+    margin-bottom: 14px;
+}
+
+.intro p {
+    line-height: 1.8;
+    color: #ddd;
+}
+
+/* CATÁLOGO */
+
+.catalogo {
+    width: min(1200px, 94%);
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.tarjeta {
+    background: #100b17f2;
+    border: 1px solid #804ea1;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: 0.22s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 22px #9333ea55;
+}
+
+/* PORTADAS */
+
+.portada {
+    height: 250px;
+    background: #171020;
+    overflow: hidden;
+}
+
+.portada img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #09070d;
+    display: block;
+}
+
+/* INFORMACIÓN */
+
+.info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.info h3 {
+    font: 700 16px 'Orbitron', sans-serif;
+    color: #b897d6;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.info p {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.meta {
+    color: #d8b4fe;
+    font: 14px 'Share Tech Mono', monospace;
+    margin: 14px 0;
+}
+
+/* PRECIO */
+
+.precio-juego {
+    color: #e9d5ff;
+    font: 700 18px 'Orbitron', sans-serif;
+    margin: 0 0 13px;
+}
+
+/* BOTONES */
+
+.boton {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #b897d6;
+    border-radius: 6px;
+    padding: 11px;
+    background: #581c87;
+    color: white;
+    font-weight: bold;
+    transition: 0.2s;
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+}
+
+.boton:hover {
+    background: #9333ea;
+}
+
+.boton-ficha {
+    margin-bottom: 9px;
+}
+
+.boton-anadir {
+    background: #21132f;
+    border-color: #9333ea;
+}
+
+.boton-anadir:hover {
+    background: #9333ea;
+    box-shadow: 0 0 13px #9333ea80;
+}
+
+/* PAGINACIÓN */
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 32px 0;
+}
+
+.paginacion button {
+    background: #21132f;
+    border: 1px solid #b897d6;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.paginacion button.activa,
+.paginacion button:hover {
+    background: #9333ea;
+}
+
+/* MARCAS */
+
+.marcas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 28px 15px;
+    margin-top: 35px;
+    background: #000c;
+}
+
+.marcas img {
+    max-width: 120px;
+    max-height: 60px;
+    object-fit: contain;
+}
+
+/* PIE */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #000;
+    color: #b897d6;
+    border-top: 1px solid #804ea1;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .catalogo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .portada {
+        height: 230px;
+    }
+
+    .zona-carrito {
+        position: static;
+        margin: 0 auto 15px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="zona-carrito">
+        <a href="carrito.html" class="enlace-carrito" aria-label="Ver carrito">
+            🛒 Mi carrito
+            <span class="contador-carrito" data-cart-count>0</span>
+        </a>
+    </div>
+
+    <img src="limillaflux.gif" alt="Logo NovaFlux">
+    <h2>Nuestra biblioteca</h2>
+    <h1>Trayectoria de NovaFlux</h1>
+</header>
+
+<nav class="menu">
+    <a href="inicio.html">Inicio</a>
+    <a href="index.html">Nuestra Biblioteca</a>
+    <a href="playlist.html">ForoFlux</a>
+</nav>
+
+<section class="intro">
+    <h2>CATÁLOGO DE VIDEOJUEGOS</h2>
+    <p>
+        Explora juegos de conducción arcade, mundo abierto y acción.
+        Selecciona cualquier título para consultar su ficha individual.
+    </p>
+</section>
+
+<main>
+    <section class="catalogo" id="catalogo"></section>
+    <nav class="paginacion" id="paginacion" aria-label="Páginas del catálogo"></nav>
+</main>
+
+<section class="marcas">
+    <img src="AEM-Advanced-Engine-Management-Logo.png" alt="AEM">
+    <img src="banner_elaborare.gif" alt="Elaborare">
+    <img src="super-street-logo-blk-bgd-edited-1.png" alt="Super Street">
+    <img src="inthepaint.png" alt="In The Paint">
+    <img src="kochrecords.jpg" alt="Koch Records">
+    <img src="puma.png" alt="Puma">
+    <img src="ImportTuner-Logo.png" alt="Import Tuner">
+    <img src="motorola-one.gif" alt="Motorola">
+</section>
+
+<footer>NovaFlux — De todo un poco.</footer>
+
+<!-- Sistema de productos -->
+<script src="juegos.js"></script>
+
+<!-- Sistema del carrito -->
+<script src="carrito.js"></script>
+
+<script>
+const porPagina = 6;
+let paginaActual = 1;
+
+function mostrarCatalogo() {
+    const contenedor = document.getElementById("catalogo");
+    contenedor.innerHTML = "";
+
+    const inicio = (paginaActual - 1) * porPagina;
+    const juegos = window.JUEGOS || [];
+
+    juegos.slice(inicio, inicio + porPagina).forEach(juego => {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "tarjeta";
+
+        // PORTADA
+        const portada = document.createElement("div");
+        portada.className = "portada";
+
+        const img = document.createElement("img");
+        img.src = juego.imagen;
+        img.alt = juego.imagenAlt || juego.nombre;
+        img.loading = "lazy";
+
+        img.onerror = () => {
+            portada.innerHTML =
+                '<div style="padding:25px;text-align:center;color:#d8b4fe;font-family:Orbitron,sans-serif">' +
+                'Imagen no disponible<br>' + juego.nombre +
+                '</div>';
+        };
+
+        portada.appendChild(img);
+
+        // INFORMACIÓN
+        const info = document.createElement("div");
+        info.className = "info";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = juego.nombre;
+
+        const descripcion = document.createElement("p");
+        descripcion.textContent = juego.descripcion;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = juego.anio + " · " + juego.genero;
+
+        // PRECIO
+        const precio = document.createElement("div");
+        precio.className = "precio-juego";
+
+        const precioNumerico = Number(
+            String(juego.precio ?? "").replace(",", ".").replace(/[^\d.]/g, "")
+        );
+
+        if (juego.precio !== undefined && juego.precio !== null && Number.isFinite(precioNumerico)) {
+            precio.textContent = precioNumerico.toFixed(2).replace(".", ",") + " €";
+        } else {
+            precio.textContent = "Precio no disponible";
+        }
+
+        // BOTÓN FICHA
+        const enlace = document.createElement("a");
+        enlace.className = "boton boton-ficha";
+        enlace.href = "ficha.html?id=" + encodeURIComponent(juego.id);
+        enlace.textContent = "Ver ficha completa";
+
+        // BOTÓN AÑADIR AL CARRITO
+        const botonAnadir = document.createElement("button");
+        botonAnadir.type = "button";
+        botonAnadir.className = "boton boton-anadir";
+        botonAnadir.textContent = "🛒 Añadir al carrito";
+
+        botonAnadir.dataset.cartAdd = "";
+        botonAnadir.dataset.id = juego.id;
+        botonAnadir.dataset.nombre = juego.nombre;
+
+        if (juego.precio !== undefined && Number.isFinite(precioNumerico)) {
+            botonAnadir.dataset.precio = precioNumerico.toFixed(2);
+        } else {
+            botonAnadir.disabled = true;
+            botonAnadir.textContent = "Precio pendiente";
+            botonAnadir.title = "Añade el precio del juego en juegos.js para poder comprarlo.";
+        }
+
+        info.append(
+            titulo,
+            descripcion,
+            meta,
+            precio,
+            enlace,
+            botonAnadir
+        );
+
+        tarjeta.append(portada, info);
+        contenedor.appendChild(tarjeta);
+    });
+
+    // PAGINACIÓN
+    const pag = document.getElementById("paginacion");
+    pag.innerHTML = "";
+
+    const total = Math.ceil(juegos.length / porPagina);
+
+    for (let n = 1; n <= total; n++) {
+        const b = document.createElement("button");
+        b.textContent = n;
+
+        if (n === paginaActual) {
+            b.classList.add("activa");
+        }
+
+        b.addEventListener("click", () => {
+            paginaActual = n;
+            mostrarCatalogo();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        pag.appendChild(b);
+    }
+}
+
+if (Array.isArray(window.JUEGOS)) {
+    mostrarCatalogo();
+} else {
+    document.getElementById("catalogo").textContent =
+        "No se han podido cargar los videojuegos. Comprueba juegos.js.";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,871 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de diseño - NovaFlux</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #101010;
+            color: white;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* CABECERA */
+        .cabecera-juegos {
+            text-align: center;
+            padding: 55px 20px;
+            background:
+                linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.75)),
+                url('img/eclipseportada.gif') center 30% / cover no-repeat;
+            border-bottom: 3px solid #b897d6;
+            box-shadow: 0 0 20px rgba(184,151,214,.4);
+        }
+
+        .cabecera-juegos h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #f5f0ff;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px #b897d6, 3px 3px #000;
+            margin: 0;
+        }
+
+        .cabecera-juegos p {
+            color: #e9d5ff;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            background: #000;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #333;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 10px 18px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: .9rem;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #b897d6;
+        }
+
+        /* INTRODUCCIÓN */
+        .introduccion {
+            max-width: 1000px;
+            margin: 40px auto 25px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .introduccion h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #b897d6;
+            text-transform: uppercase;
+        }
+
+        .introduccion p {
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        /* TALLER */
+        .taller {
+            max-width: 1250px;
+            margin: 0 auto 55px;
+            padding: 20px;
+        }
+
+        .taller-contenedor {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        /* HERRAMIENTAS */
+        .herramientas {
+            background: #1b1b1b;
+            border: 1px solid #b897d6;
+            box-shadow: 0 0 12px rgba(184,151,214,.15);
+            padding: 22px;
+        }
+
+        .herramientas h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #b897d6;
+            font-size: 1rem;
+            margin: 0 0 20px;
+        }
+
+        .grupo-herramienta {
+            margin-bottom: 22px;
+        }
+
+        .grupo-herramienta label {
+            display: block;
+            color: #eee;
+            margin-bottom: 9px;
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 43px;
+            padding: 3px;
+            background: #080808;
+            border: 1px solid #555;
+            cursor: pointer;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #b897d6;
+            cursor: pointer;
+        }
+
+        .valor-pincel {
+            color: #b897d6;
+            font-weight: bold;
+        }
+
+        .boton-herramienta {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #111;
+            color: white;
+            border: 1px solid #b897d6;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .boton-herramienta:hover {
+            background: #9333ea;
+            color: white;
+        }
+
+        .boton-herramienta.activo {
+            background: #9333ea;
+            color: white;
+        }
+
+        .boton-descargar {
+            background: #9333ea;
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+
+        .boton-descargar:hover {
+            background: #b897d6;
+            color: #000;
+        }
+
+        /* BOTÓN IMPORTAR */
+        #importarImagen {
+            border-color: #b897d6;
+            color: #e9d5ff;
+        }
+
+        #importarImagen:hover {
+            background: #9333ea;
+            color: white;
+        }
+
+        /* LIENZO */
+        .zona-dibujo {
+            min-width: 0;
+            background: #1b1b1b;
+            border: 1px solid #333;
+            padding: 18px;
+        }
+
+        .zona-dibujo h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #b897d6;
+            font-size: 1rem;
+            margin: 0 0 15px;
+        }
+
+        .lienzo-fondo {
+            background:
+                linear-gradient(45deg, #292929 25%, transparent 25%),
+                linear-gradient(-45deg, #292929 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #292929 75%),
+                linear-gradient(-45deg, transparent 75%, #292929 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+            background-color: #202020;
+            border: 2px solid #555;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        #lienzo {
+            display: block;
+            width: 100%;
+            height: 500px;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .aviso-lienzo {
+            color: #999;
+            font-size: .85rem;
+            text-align: center;
+            margin: 12px 0 0;
+        }
+
+        /* OLYMPIC IMPORTS */
+        .olympic {
+            max-width: 1050px;
+            margin: 0 auto 50px;
+            padding: 35px 25px;
+            background: linear-gradient(135deg, #151515, #242424);
+            border: 1px solid #b897d6;
+            box-shadow: 0 0 18px rgba(184,151,214,.15);
+            text-align: center;
+        }
+
+        .olympic h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #b897d6;
+            text-transform: uppercase;
+        }
+
+        .olympic p {
+            color: #ddd;
+            line-height: 1.7;
+        }
+
+        .olympic strong {
+            color: white;
+        }
+
+        /* PIE */
+        footer {
+            background: #050505;
+            border-top: 2px solid #333;
+            padding: 25px;
+            text-align: center;
+            color: #aaa;
+        }
+
+        footer h3 {
+            color: #b897d6;
+            font-size: .9rem;
+        }
+
+        /* CARRITO */
+        .carrito-flotante {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 9999;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .carrito-boton {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #b897d6;
+            border-radius: 50%;
+            background: rgba(0,0,0,.95);
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(184,151,214,.6);
+        }
+
+        .carrito-contador {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 21px;
+            height: 21px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: #b897d6;
+            color: #000;
+            border: 1px solid white;
+            font: 700 12px Arial, sans-serif;
+        }
+
+        .carrito-panel {
+            display: none;
+            position: absolute;
+            top: 62px;
+            right: 0;
+            width: min(350px, calc(100vw - 30px));
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 18px;
+            border: 1px solid #b897d6;
+            border-radius: 10px;
+            background: rgba(0,0,0,.97);
+            color: white;
+            box-shadow: 0 0 15px rgba(184,151,214,.3);
+        }
+
+        .carrito-panel.abierto {
+            display: block;
+        }
+
+        .carrito-panel h2 {
+            margin: 0 0 14px;
+            color: #b897d6;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 17px;
+        }
+
+        .carrito-panel [data-cart-items] {
+            display: grid;
+            gap: 10px;
+        }
+
+        .carrito-panel .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(184,151,214,.3);
+            font-size: 13px;
+        }
+
+        .carrito-panel [data-cart-remove] {
+            border: 1px solid #b897d6;
+            border-radius: 5px;
+            padding: 5px 8px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .carrito-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #b897d6;
+            color: #e9d5ff;
+            font-weight: bold;
+        }
+
+        @media (max-width: 800px) {
+            .taller-contenedor {
+                grid-template-columns: 1fr;
+            }
+
+            #lienzo {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                padding: 8px;
+                font-size: .75rem;
+            }
+
+            .carrito-flotante {
+                top: 12px;
+                right: 12px;
+            }
+
+            .carrito-boton {
+                width: 46px;
+                height: 46px;
+                font-size: 22px;
+            }
+
+            #lienzo {
+                height: 330px;
+            }
+
+            .taller {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CARRITO FLOTANTE -->
+    <div class="carrito-flotante">
+        <button class="carrito-boton" id="abrirCarrito" type="button"
+            aria-label="Abrir carrito" aria-expanded="false"
+            aria-controls="panelCarrito">
+            🛒
+            <span class="carrito-contador" data-cart-count>0</span>
+        </button>
+
+        <section class="carrito-panel" id="panelCarrito" aria-label="Carrito de la compra">
+            <h2>Tu carrito</h2>
+
+            <div data-cart-items>
+                <p>El carrito está vacío.</p>
+            </div>
+
+            <div class="carrito-total">
+                <span>Total:</span>
+                <span data-cart-total>0,00 €</span>
+            </div>
+        </section>
+    </div>
+
+    <!-- CABECERA -->
+    <header class="cabecera-juegos">
+        <h1>Olympic Imports</h1>
+        <p>Tu coche. Tu estilo. Tu ciudad.</p>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    <nav>
+        <a href="inicio.html">Inicio</a>
+        <a href="index.html">Nuestra Biblioteca</a>
+        <a href="videojuegos.html" class="active">Taller de diseño</a>
+        <a href="playlist.html">ForoFlux</a>
+    </nav>
+
+    <main>
+
+        <section class="introduccion">
+            <h2>Diseña tu propia máquina</h2>
+
+            <p>
+                Bienvenido al taller de personalización de NovaFlux.
+                Aquí puedes crear tus propios diseños para tus coches en Olympic Imports.
+            </p>
+
+            <p>¡Deja volar tu imaginación y crea un diseño único!</p>
+        </section>
+
+        <!-- TALLER INTERACTIVO -->
+        <section class="taller">
+            <div class="taller-contenedor">
+
+                <!-- HERRAMIENTAS -->
+                <aside class="herramientas">
+                    <h3>Herramientas</h3>
+
+                    <div class="grupo-herramienta">
+                        <label for="colorPincel">Color del pincel</label>
+                        <input type="color" id="colorPincel" value="#b897d6">
+                    </div>
+
+                    <div class="grupo-herramienta">
+                        <label for="grosorPincel">
+                            Grosor:
+                            <span class="valor-pincel" id="valorGrosor">5</span>
+                        </label>
+
+                        <input type="range" id="grosorPincel" min="1" max="40" value="5">
+                    </div>
+
+                    <button class="boton-herramienta activo" id="herramientaPincel" type="button">
+                        ✏️ Pincel
+                    </button>
+
+                    <button class="boton-herramienta" id="herramientaGoma" type="button">
+                        ◻️ Goma
+                    </button>
+
+                    <button class="boton-herramienta" id="deshacer" type="button">
+                        ↶ Deshacer
+                    </button>
+
+                    <button class="boton-herramienta" id="limpiar" type="button">
+                        🗑️ Limpiar lienzo
+                    </button>
+
+                    <!-- IMPORTAR IMÁGENES -->
+                    <button class="boton-herramienta" id="importarImagen" type="button">
+                        🖼️ Importar imágenes
+                    </button>
+
+                    <input
+                        type="file"
+                        id="archivoImagen"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        multiple
+                        hidden
+                    >
+
+                    <button class="boton-herramienta boton-descargar" id="descargar" type="button">
+                        ↓ Descargar diseño
+                    </button>
+                </aside>
+
+                <!-- LIENZO -->
+                <div class="zona-dibujo">
+                    <h3>Zona de diseño</h3>
+
+                    <div class="lienzo-fondo">
+                        <canvas id="lienzo" width="1000" height="600"></canvas>
+                    </div>
+
+                    <p class="aviso-lienzo">
+                        Puedes dibujar con el ratón o con el dedo si utilizas una pantalla táctil.
+                        También puedes importar imágenes desde tu dispositivo.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- OLYMPIC IMPORTS -->
+        <section class="olympic">
+            <h2>Olympic Imports: Domina la ciudad</h2>
+
+            <p>
+                Los diseños creados en este taller representan las ideas de nuestra
+                comunidad para el futuro de
+                <strong>Olympic Imports: Domina la ciudad</strong>.
+            </p>
+
+            <p>
+                En el proyecto, la personalización será una parte importante:
+                carrocerías, colores, vinilos, llantas y modificaciones para conseguir
+                un coche con identidad propia.
+            </p>
+
+            <p>
+                <strong>¡Diseña hoy el coche que dominará las calles mañana!</strong>
+            </p>
+        </section>
+
+    </main>
+
+    <!-- PIE -->
+    <footer>
+        <p>NovaFlux - Creatividad, velocidad y personalidad.</p>
+        <h3>Olympic Imports: Domina la ciudad</h3>
+    </footer>
+
+    <!-- CARRITO COMPARTIDO -->
+    <script src="carrito.js" defer></script>
+
+    <script>
+        // =========================================
+        // DESPLEGABLE DEL CARRITO
+        // =========================================
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const botonCarrito = document.getElementById('abrirCarrito');
+            const panelCarrito = document.getElementById('panelCarrito');
+
+            botonCarrito.addEventListener('click', function () {
+                const abierto = panelCarrito.classList.toggle('abierto');
+                botonCarrito.setAttribute('aria-expanded', String(abierto));
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!event.target.closest('.carrito-flotante')) {
+                    panelCarrito.classList.remove('abierto');
+                    botonCarrito.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+
+        // =========================================
+        // SISTEMA DE DIBUJO
+        // =========================================
+
+        const lienzo = document.getElementById('lienzo');
+        const ctx = lienzo.getContext('2d');
+
+        const colorPincel = document.getElementById('colorPincel');
+        const grosorPincel = document.getElementById('grosorPincel');
+        const valorGrosor = document.getElementById('valorGrosor');
+
+        let dibujando = false;
+        let usandoGoma = false;
+        let ultimoPunto = null;
+
+        let historial = [];
+        const fondo = '#202020';
+
+        let imagenesImportadas = 0;
+
+
+        // GUARDAR ESTADO PARA DESHACER
+        function guardarEstado() {
+            historial.push(
+                ctx.getImageData(0, 0, lienzo.width, lienzo.height)
+            );
+
+            if (historial.length > 30) {
+                historial.shift();
+            }
+        }
+
+
+        // PREPARAR LIENZO
+        function prepararLienzo() {
+            ctx.fillStyle = fondo;
+            ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+            guardarEstado();
+        }
+
+        prepararLienzo();
+
+
+        // OBTENER POSICIÓN DEL RATÓN O DEDO
+        function obtenerPosicion(event) {
+            const rect = lienzo.getBoundingClientRect();
+
+            return {
+                x: (event.clientX - rect.left) * lienzo.width / rect.width,
+                y: (event.clientY - rect.top) * lienzo.height / rect.height
+            };
+        }
+
+
+        // EMPEZAR A DIBUJAR
+        function empezarDibujo(event) {
+            event.preventDefault();
+
+            dibujando = true;
+            ultimoPunto = obtenerPosicion(event);
+
+            lienzo.setPointerCapture(event.pointerId);
+
+            ctx.beginPath();
+
+            ctx.arc(
+                ultimoPunto.x,
+                ultimoPunto.y,
+                Number(grosorPincel.value) / 2,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = usandoGoma ? fondo : colorPincel.value;
+            ctx.fill();
+        }
+
+
+        // DIBUJAR
+        function dibujar(event) {
+            if (!dibujando || !ultimoPunto) return;
+
+            event.preventDefault();
+
+            const punto = obtenerPosicion(event);
+
+            ctx.beginPath();
+            ctx.moveTo(ultimoPunto.x, ultimoPunto.y);
+            ctx.lineTo(punto.x, punto.y);
+
+            ctx.lineWidth = Number(grosorPincel.value);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            ctx.strokeStyle = usandoGoma ? fondo : colorPincel.value;
+            ctx.stroke();
+
+            ultimoPunto = punto;
+        }
+
+
+        // TERMINAR DIBUJO
+        function terminarDibujo() {
+            if (!dibujando) return;
+
+            dibujando = false;
+            ultimoPunto = null;
+
+            guardarEstado();
+        }
+
+
+        lienzo.addEventListener('pointerdown', empezarDibujo);
+        lienzo.addEventListener('pointermove', dibujar);
+        lienzo.addEventListener('pointerup', terminarDibujo);
+        lienzo.addEventListener('pointercancel', terminarDibujo);
+
+
+        // =========================================
+        // CAMBIAR GROSOR
+        // =========================================
+
+        grosorPincel.addEventListener('input', function () {
+            valorGrosor.textContent = grosorPincel.value;
+        });
+
+
+        // =========================================
+        // CAMBIAR ENTRE PINCEL Y GOMA
+        // =========================================
+
+        const botonPincel = document.getElementById('herramientaPincel');
+        const botonGoma = document.getElementById('herramientaGoma');
+
+        function seleccionarHerramienta(goma) {
+            usandoGoma = goma;
+
+            botonPincel.classList.toggle('activo', !goma);
+            botonGoma.classList.toggle('activo', goma);
+        }
+
+        botonPincel.addEventListener('click', function () {
+            seleccionarHerramienta(false);
+        });
+
+        botonGoma.addEventListener('click', function () {
+            seleccionarHerramienta(true);
+        });
+
+
+        // =========================================
+        // DESHACER
+        // =========================================
+
+        document.getElementById('deshacer').addEventListener('click', function () {
+            if (historial.length <= 1) return;
+
+            historial.pop();
+
+            ctx.putImageData(
+                historial[historial.length - 1],
+                0,
+                0
+            );
+        });
+
+
+        // =========================================
+        // LIMPIAR LIENZO
+        // =========================================
+
+        document.getElementById('limpiar').addEventListener('click', function () {
+            ctx.fillStyle = fondo;
+            ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+
+            guardarEstado();
+        });
+
+
+        // =========================================
+        // IMPORTAR IMÁGENES AL LIENZO
+        // =========================================
+
+        const botonImportar = document.getElementById('importarImagen');
+        const archivoImagen = document.getElementById('archivoImagen');
+
+        // Abrir el selector de archivos
+        botonImportar.addEventListener('click', function () {
+            archivoImagen.click();
+        });
+
+
+        // Procesar imágenes seleccionadas
+        archivoImagen.addEventListener('change', function (event) {
+            const archivos = Array.from(event.target.files);
+
+            archivos.forEach(function (archivo) {
+                if (!archivo.type.startsWith('image/')) return;
+
+                const imagen = new Image();
+                const url = URL.createObjectURL(archivo);
+
+                imagen.onload = function () {
+
+                    // Ajustar imagen al tamaño del lienzo
+                    const escala = Math.min(
+                        (lienzo.width * 0.8) / imagen.width,
+                        (lienzo.height * 0.8) / imagen.height,
+                        1
+                    );
+
+                    const ancho = imagen.width * escala;
+                    const alto = imagen.height * escala;
+
+                    // Desplazar un poco cada imagen importada
+                    const desplazamiento = (imagenesImportadas % 5) * 25;
+
+                    let x = (lienzo.width - ancho) / 2 + desplazamiento;
+                    let y = (lienzo.height - alto) / 2 + desplazamiento;
+
+                    // Evitar que la imagen salga del lienzo
+                    x = Math.min(x, lienzo.width - ancho);
+                    y = Math.min(y, lienzo.height - alto);
+
+                    // Dibujar imagen
+                    ctx.drawImage(imagen, x, y, ancho, alto);
+
+                    imagenesImportadas++;
+
+                    // Guardar para permitir deshacer
+                    guardarEstado();
+
+                    URL.revokeObjectURL(url);
+                };
+
+                imagen.onerror = function () {
+                    URL.revokeObjectURL(url);
+                    alert('No se ha podido cargar la imagen: ' + archivo.name);
+                };
+
+                imagen.src = url;
+            });
+
+            // Permitir volver a seleccionar el mismo archivo
+            archivoImagen.value = '';
+        });
+
+
+        // =========================================
+        // DESCARGAR DISEÑO
+        // =========================================
+
+        document.getElementById('descargar').addEventListener('click', function () {
+            const enlace = document.createElement('a');
+
+            enlace.download = 'mi-diseno-olympic-imports.png';
+            enlace.href = lienzo.toDataURL('image/png');
+
+            enlace.click();
+        });
+
+    </script>
+
+</body>
+</html>

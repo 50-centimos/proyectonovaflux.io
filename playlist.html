@@ -1,0 +1,1191 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaFlux | Gaming Network</title>
+<link rel="stylesheet" href="estilos.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090b12;
+    --panel: #111522;
+    --panel2: #171d2d;
+    --border: #293149;
+    --purple: #a855f7;
+    --blue: #45c8ff;
+    --text: #edf0ff;
+    --muted: #929bb2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px 14px;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 50% 0%, #211538 0%, transparent 42%),
+        var(--bg);
+    font-family: 'Inter', sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+/* CONTENEDOR */
+
+.web {
+    width: 100%;
+    max-width: 1350px;
+    margin: auto;
+}
+
+/* CABECERA */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 24px;
+    background: linear-gradient(110deg, #171426, #101522);
+    border: 1px solid var(--border);
+    border-bottom: 2px solid var(--purple);
+    box-shadow: 0 0 25px #a855f71a;
+}
+
+.brand {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.brand span {
+    color: var(--purple);
+}
+
+.brand-sub {
+    margin-top: 5px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.online {
+    color: #77e6a4;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+}
+
+/* BUSCADOR */
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.search input {
+    width: 190px;
+    padding: 10px 12px;
+    color: white;
+    background: #090d17;
+    border: 1px solid var(--border);
+    outline: none;
+    font-size: 11px;
+}
+
+.search input:focus {
+    border-color: var(--purple);
+}
+
+.search button {
+    padding: 10px 13px;
+    color: white;
+    background: #7136b6;
+    border: none;
+    cursor: pointer;
+}
+
+/* NAVEGACIÓN */
+
+.nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin: 13px 0 18px;
+    padding: 7px;
+    background: #111522;
+    border: 1px solid var(--border);
+}
+
+.nav a {
+    padding: 12px 15px;
+    color: #aeb6ca;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    transition: .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: white;
+    background: #a855f728;
+    border-bottom: 2px solid var(--purple);
+}
+
+/* FRANJA SUPERIOR */
+
+.top-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+    padding: 10px 14px;
+    background: #101725;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+}
+
+.top-strip strong {
+    color: var(--blue);
+}
+
+/* TITULOS DE SECCIÓN */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.section-heading span {
+    color: var(--blue);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+}
+
+/* TRES COLUMNAS */
+
+.layout {
+    display: grid;
+    grid-template-columns: 215px minmax(0, 1fr) 250px;
+    gap: 16px;
+    align-items: start;
+}
+
+.panel {
+    margin-bottom: 16px;
+    padding: 15px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.panel-title {
+    margin: -15px -15px 13px;
+    padding: 12px 14px;
+    color: white;
+    background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.panel-title span {
+    color: var(--blue);
+}
+
+/* COLUMNA IZQUIERDA */
+
+.category-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 5px;
+    color: #b7bfd2;
+    border-bottom: 1px solid #252b3b;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.category-link:last-child {
+    border-bottom: none;
+}
+
+.category-link:hover {
+    color: var(--blue);
+    padding-left: 10px;
+}
+
+.category-link .symbol {
+    width: 23px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.mini-box {
+    margin-top: 9px;
+    padding: 11px;
+    background: #191e2d;
+    border: 1px solid #303951;
+}
+
+.mini-box strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--blue);
+    font-size: 10px;
+}
+
+.mini-box p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.rules {
+    display: grid;
+    gap: 8px;
+}
+
+.rule {
+    padding: 10px;
+    background: #191e2d;
+    border: 1px solid #303951;
+    color: #b6bed0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.rule strong {
+    color: var(--purple);
+}
+
+/* NOTICIA DESTACADA */
+
+.featured {
+    position: relative;
+    min-height: 270px;
+    display: flex;
+    align-items: end;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background:
+        linear-gradient(0deg, #080a12 0%, #080a1266 45%, transparent 100%),
+        linear-gradient(120deg, #34204d, #152e43);
+    border: 1px solid #44345d;
+}
+
+.featured img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .62;
+}
+
+.featured-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(0deg, #080a12ed, transparent);
+}
+
+.tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 8px;
+    color: white;
+    background: #813dc2;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.featured h1 {
+    max-width: 600px;
+    margin-bottom: 9px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(20px, 3vw, 29px);
+    line-height: 1.3;
+}
+
+.featured p {
+    max-width: 550px;
+    color: #c3c6d5;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 9px 13px;
+    color: white;
+    background: #753bb2;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    transition: .2s;
+}
+
+.read-more:hover {
+    background: #a855f7;
+}
+
+/* ARTÍCULOS CUADRADOS */
+
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.article-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #121725;
+    border: 1px solid var(--border);
+    transition: .22s;
+}
+
+.article-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--purple);
+    box-shadow: 0 7px 22px #0005;
+}
+
+.article-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #302044, #15364b);
+}
+
+.article-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s;
+}
+
+.article-card:hover .article-image img {
+    transform: scale(1.05);
+}
+
+.article-category {
+    position: absolute;
+    left: 9px;
+    top: 9px;
+    padding: 5px 7px;
+    color: white;
+    background: #101522df;
+    border: 1px solid #ffffff33;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+}
+
+.article-content {
+    padding: 13px;
+}
+
+.article-content h3 {
+    margin-bottom: 8px;
+    color: #f0efff;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.article-content p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.article-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    margin-top: 12px;
+    padding-top: 9px;
+    color: #778198;
+    border-top: 1px solid #293149;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+}
+
+.article-open {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* COLUMNA DERECHA */
+
+.news-item {
+    padding: 11px 0;
+    border-bottom: 1px solid #293149;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+}
+
+.news-item strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #e4e8f7;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.news-item span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.community-button {
+    display: block;
+    padding: 11px;
+    color: white;
+    background: linear-gradient(90deg, #6735a4, #984bd3);
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.community-button:hover {
+    filter: brightness(1.2);
+}
+
+.side-text {
+    color: #aab2c5;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* PIE */
+
+.footer {
+    margin-top: 20px;
+    padding: 22px;
+    color: #818ba1;
+    background: #101522;
+    border-top: 1px solid var(--purple);
+    text-align: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* MODAL DE ARTÍCULO */
+
+.article-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #05060ceF;
+}
+
+.article-modal.open {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: #121725;
+    border: 1px solid var(--purple);
+    box-shadow: 0 0 35px #a855f733;
+}
+
+.modal-content h2 {
+    margin: 10px 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+}
+
+.modal-content img {
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    margin: 12px 0;
+}
+
+.modal-content p {
+    color: #b7bfd2;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.close-modal {
+    position: sticky;
+    top: 0;
+    float: right;
+    padding: 8px 11px;
+    color: white;
+    background: #813dc2;
+    border: none;
+    cursor: pointer;
+}
+
+/* CARRITO */
+
+.carrito-flotante {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 11000;
+}
+
+.carrito-boton {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    color: white;
+    background: #171426;
+    border: 1px solid var(--purple);
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #a855f755;
+}
+
+.carrito-contador {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 19px;
+    height: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: var(--purple);
+    border-radius: 50%;
+    font-size: 10px;
+}
+
+.carrito-panel {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: min(340px, calc(100vw - 25px));
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 18px;
+    color: white;
+    background: #141725;
+    border: 1px solid var(--purple);
+    box-shadow: 0 10px 35px #000b;
+}
+
+.carrito-panel.abierto {
+    display: block;
+}
+
+.carrito-panel h2 {
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+}
+
+.carrito-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .right-column {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 9px;
+    }
+
+    .header {
+        padding: 17px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search {
+        flex: 1;
+    }
+
+    .search input {
+        width: 100%;
+    }
+
+    .nav {
+        gap: 2px;
+    }
+
+    .nav a {
+        padding: 10px 9px;
+        font-size: 9px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .left-column {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .right-column {
+        grid-column: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .featured {
+        min-height: 240px;
+    }
+}
+
+@media (max-width: 450px) {
+    .left-column {
+        grid-template-columns: 1fr;
+    }
+
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .article-image {
+        aspect-ratio: 5 / 4;
+    }
+
+    .online {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CARRITO -->
+<div class="carrito-flotante">
+    <button class="carrito-boton" id="abrirCarrito" type="button"
+        aria-label="Abrir carrito" aria-expanded="false" aria-controls="panelCarrito">
+        🛒
+        <span class="carrito-contador" data-cart-count>0</span>
+    </button>
+
+    <section class="carrito-panel" id="panelCarrito">
+        <h2>Tu carrito</h2>
+        <div data-cart-items>
+            <p>El carrito está vacío.</p>
+        </div>
+        <div class="carrito-total">
+            <span>Total:</span>
+            <span data-cart-total>0,00 €</span>
+        </div>
+    </section>
+</div>
+
+<div class="web">
+
+    <!-- CABECERA -->
+    <header class="header">
+        <div>
+            <div class="brand">NOVAFLUX <span>///</span></div>
+            <div class="brand-sub">GAMING NETWORK · NEWS · COMMUNITY</div>
+        </div>
+
+        <div class="header-right">
+            <div class="online">● NETWORK ONLINE</div>
+
+            <form class="search" id="buscador">
+                <input type="search" id="buscarArticulo" placeholder="Buscar artículos...">
+                <button type="submit">⌕</button>
+            </form>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="nav">
+        <a href="inicio.html">INICIO</a>
+        <a href="index.html">BIBLIOTECA</a>
+        <a href="Portadasderevistas.html">GALERÍA</a>
+        <a href="videojuegos.html">TALLER</a>
+        <a href="playlist.html" class="active">COMUNIDAD</a>
+    </nav>
+
+    <!-- FRANJA INFORMATIVA -->
+    <div class="top-strip">
+        <span><strong>NOVAFLUX NETWORK</strong> / PORTAL DE VIDEOJUEGOS</span>
+        <span>NOTICIAS · ARTÍCULOS · COMUNIDAD</span>
+    </div>
+
+    <main class="layout">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <aside class="left-column">
+
+            <section class="panel">
+                <div class="panel-title">SECCIONES <span>01</span></div>
+
+                <a class="category-link" href="#articulos">
+                    <span class="symbol">📰</span> Últimos artículos
+                </a>
+                <a class="category-link" href="#articulos">
+                    <span class="symbol">🎮</span> Videojuegos
+                </a>
+                <a class="category-link" href="#articulos">
+                    <span class="symbol">🏎️</span> Motor y conducción
+                </a>
+                <a class="category-link" href="#articulos">
+                    <span class="symbol">🛠️</span> Diseño y creación
+                </a>
+                <a class="category-link" href="#comunidad">
+                    <span class="symbol">💬</span> Comunidad
+                </a>
+                <a class="category-link" href="#nova">
+                    <span class="symbol">🚀</span> NovaFlux
+                </a>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">AVISOS <span>02</span></div>
+
+                <div class="mini-box">
+                    <strong>BIENVENIDO A NOVAFLUX</strong>
+                    <p>Descubre artículos, novedades y contenido relacionado con el mundo gaming.</p>
+                </div>
+
+                <div class="mini-box">
+                    <strong>COMUNIDAD</strong>
+                    <p>Próximamente podrás publicar tus propios temas y participar con tu cuenta.</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">NORMAS <span>03</span></div>
+
+                <div class="rules">
+                    <div class="rule"><strong>01.</strong> Respeta a los demás usuarios.</div>
+                    <div class="rule"><strong>02.</strong> No publiques contenido ofensivo.</div>
+                    <div class="rule"><strong>03.</strong> Evita el spam.</div>
+                    <div class="rule"><strong>04.</strong> Protege tus datos personales.</div>
+                </div>
+            </section>
+
+        </aside>
+
+        <!-- COLUMNA CENTRAL -->
+        <section class="center-column">
+
+            <div class="section-heading">
+                <h2>NOTICIA DESTACADA</h2>
+                <span>FEATURED / 001</span>
+            </div>
+
+            <article class="featured">
+                <img id="imagenDestacada"
+                    src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85"
+                    alt="Imagen de videojuegos">
+
+                <div class="featured-content">
+                    <span class="tag">NOVAFLUX EDITORIAL</span>
+                    <h1>Bienvenido al universo NovaFlux</h1>
+                    <p>
+                        Descubre nuestro espacio dedicado a los videojuegos,
+                        la tecnología, el diseño y la cultura gaming.
+                    </p>
+                    <a href="#articulos" class="read-more">EXPLORAR ARTÍCULOS →</a>
+                </div>
+            </article>
+
+            <div class="section-heading" id="articulos">
+                <h2>ÚLTIMOS ARTÍCULOS</h2>
+                <span id="contadorArticulos">PUBLICACIONES</span>
+            </div>
+
+            <div class="articles-grid" id="listaArticulos"></div>
+
+            <p id="sinResultados" style="display:none; padding:20px; color:#929bb2; font-size:12px;">
+                No se han encontrado artículos con esa búsqueda.
+            </p>
+
+        </section>
+
+        <!-- COLUMNA DERECHA -->
+        <aside class="right-column">
+
+            <section class="panel">
+                <div class="panel-title">ÚLTIMAS NOTICIAS <span>04</span></div>
+
+                <div class="news-item">
+                    <strong>El mundo de los videojuegos sigue evolucionando</strong>
+                    <span>NOTICIAS / NOVAFLUX</span>
+                </div>
+
+                <div class="news-item">
+                    <strong>Nuevas ideas para los próximos proyectos</strong>
+                    <span>DESARROLLO / NOVAFLUX</span>
+                </div>
+
+                <div class="news-item">
+                    <strong>La comunidad y la creatividad en los videojuegos</strong>
+                    <span>COMUNIDAD / EDITORIAL</span>
+                </div>
+            </section>
+
+            <section class="panel" id="comunidad">
+                <div class="panel-title">COMUNIDAD <span>05</span></div>
+
+                <p class="side-text" style="margin-bottom:13px;">
+                    Comparte tus opiniones, habla sobre tus juegos favoritos
+                    y conoce a otros miembros de la comunidad.
+                </p>
+
+                <a href="playlist.html" class="community-button">
+                    ENTRAR EN LA COMUNIDAD
+                </a>
+            </section>
+
+            <section class="panel" id="nova">
+                <div class="panel-title">SOBRE NOVAFLUX <span>06</span></div>
+
+                <p class="side-text">
+                    NovaFlux es un proyecto de estudio independiente
+                    dedicado al diseño, desarrollo y comercialización
+                    de videojuegos para PC y consolas.
+                </p>
+
+                <div class="mini-box">
+                    <strong>NOVAFLUX /// 2026</strong>
+                    <p>Creatividad, videojuegos y nuevas experiencias.</p>
+                </div>
+            </section>
+
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        NOVAFLUX GAMING NETWORK<br>
+        © 2026 NovaFlux. Todos los derechos reservados.<br>
+        Proyecto creado por Antonio José Fernández Aránegas.
+    </footer>
+
+</div>
+
+<!-- VENTANA PARA LEER ARTÍCULOS -->
+<div class="article-modal" id="modalArticulo">
+    <article class="modal-content">
+        <button class="close-modal" id="cerrarArticulo" type="button">✕ CERRAR</button>
+        <span class="tag" id="modalCategoria"></span>
+        <h2 id="modalTitulo"></h2>
+        <div id="modalFecha" style="color:#929bb2;font-size:10px;"></div>
+        <img id="modalImagen" src="" alt="">
+        <p id="modalTexto"></p>
+    </article>
+</div>
+
+<script src="carrito.js" defer></script>
+
+<script>
+/* ==================================================
+   ARTÍCULOS DE NOVAFLUX
+
+   Para añadir uno nuevo, copia un artículo de ejemplo
+   y cambia sus datos.
+
+   imagen: nombre de la imagen o ruta del archivo.
+   titulo: título del artículo.
+   categoria: categoría que aparecerá en la tarjeta.
+   fecha: fecha de publicación.
+   descripcion: texto corto de la tarjeta.
+   contenido: texto completo que se abre al pulsar.
+================================================== */
+
+const ARTICULOS = [
+    {
+        imagen: "articulo1.jpg",
+        titulo: "El futuro de los videojuegos de mundo abierto",
+        categoria: "VIDEOJUEGOS",
+        fecha: "10/12/2026",
+        descripcion: "Exploramos cómo los mundos abiertos permiten crear experiencias cada vez más completas.",
+        contenido: "Los videojuegos de mundo abierto ofrecen libertad al jugador para explorar, descubrir lugares y vivir aventuras a su propio ritmo.\n\nEn NovaFlux nos interesa especialmente este género por sus posibilidades creativas y narrativas."
+    },
+    {
+        imagen: "articulo2.jpg",
+        titulo: "La cultura del tuning en los videojuegos",
+        categoria: "MOTOR",
+        fecha: "10/12/2026",
+        descripcion: "Personalización, carreras urbanas y pasión por los coches dentro del mundo virtual.",
+        contenido: "La personalización de vehículos es una parte importante de muchos juegos de conducción.\n\nDesde cambios visuales hasta configuraciones mecánicas, el tuning permite que cada jugador cree un vehículo con identidad propia."
+    },
+    {
+        imagen: "articulo3.jpg",
+        titulo: "Cómo nace un videojuego independiente",
+        categoria: "DESARROLLO",
+        fecha: "10/12/2026",
+        descripcion: "Las ideas, el diseño y el trabajo que hay detrás de un pequeño estudio.",
+        contenido: "Crear un videojuego independiente requiere planificación, creatividad y muchas pruebas.\n\nUn proyecto suele comenzar con una idea y evoluciona mediante el diseño, la programación, el arte y las pruebas."
+    },
+    {
+        imagen: "articulo4.jpg",
+        titulo: "Diseño de escenarios y ciudades virtuales",
+        categoria: "DISEÑO",
+        fecha: "10/12/2026",
+        descripcion: "Cómo los escenarios ayudan a construir la personalidad de un videojuego.",
+        contenido: "Los escenarios son mucho más que un fondo. Pueden transmitir emociones, contar historias y hacer que el jugador sienta que forma parte de un mundo."
+    }
+];
+
+/* ==================================================
+   MOSTRAR ARTÍCULOS
+================================================== */
+
+const lista = document.getElementById("listaArticulos");
+const contador = document.getElementById("contadorArticulos");
+const sinResultados = document.getElementById("sinResultados");
+
+function mostrarArticulos(datos) {
+    lista.innerHTML = "";
+
+    contador.textContent = datos.length + " PUBLICACIONES";
+
+    sinResultados.style.display = datos.length ? "none" : "block";
+
+    datos.forEach(function (articulo) {
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "article-card";
+
+        const imagen = document.createElement("div");
+        imagen.className = "article-image";
+
+        const img = document.createElement("img");
+        img.src = articulo.imagen;
+        img.alt = articulo.titulo;
+        img.onerror = function () {
+            this.style.display = "none";
+        };
+
+        const etiqueta = document.createElement("span");
+        etiqueta.className = "article-category";
+        etiqueta.textContent = articulo.categoria;
+
+        imagen.appendChild(img);
+        imagen.appendChild(etiqueta);
+
+        const contenido = document.createElement("div");
+        contenido.className = "article-content";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = articulo.titulo;
+
+        const descripcion = document.createElement("p");
+        descripcion.textContent = articulo.descripcion;
+
+        const meta = document.createElement("div");
+        meta.className = "article-meta";
+
+        const fecha = document.createElement("span");
+        fecha.textContent = articulo.fecha;
+
+        const tipo = document.createElement("span");
+        tipo.textContent = "NOVAFLUX";
+
+        meta.appendChild(fecha);
+        meta.appendChild(tipo);
+
+        const abrir = document.createElement("a");
+        abrir.href = "#";
+        abrir.className = "article-open";
+        abrir.textContent = "LEER ARTÍCULO →";
+
+        abrir.addEventListener("click", function (event) {
+            event.preventDefault();
+            abrirArticulo(articulo);
+        });
+
+        contenido.appendChild(titulo);
+        contenido.appendChild(descripcion);
+        contenido.appendChild(meta);
+        contenido.appendChild(abrir);
+
+        tarjeta.appendChild(imagen);
+        tarjeta.appendChild(contenido);
+
+        lista.appendChild(tarjeta);
+    });
+}
+
+mostrarArticulos(ARTICULOS);
+
+/* ==================================================
+   ABRIR Y CERRAR ARTÍCULOS
+================================================== */
+
+const modal = document.getElementById("modalArticulo");
+
+function abrirArticulo(articulo) {
+    document.getElementById("modalCategoria").textContent = articulo.categoria;
+    document.getElementById("modalTitulo").textContent = articulo.titulo;
+    document.getElementById("modalFecha").textContent = articulo.fecha;
+    document.getElementById("modalImagen").src = articulo.imagen;
+    document.getElementById("modalImagen").alt = articulo.titulo;
+    document.getElementById("modalTexto").textContent = articulo.contenido;
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function cerrarArticulo() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("cerrarArticulo").addEventListener("click", cerrarArticulo);
+
+modal.addEventListener("click", function (event) {
+    if (event.target === modal) {
+        cerrarArticulo();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        cerrarArticulo();
+    }
+});
+
+/* ==================================================
+   BUSCADOR DE ARTÍCULOS
+================================================== */
+
+document.getElementById("buscador").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const busqueda = document.getElementById("buscarArticulo")
+        .value.trim().toLowerCase();
+
+    const resultados = ARTICULOS.filter(function (articulo) {
+        return (
+            articulo.titulo.toLowerCase().includes(busqueda) ||
+            articulo.categoria.toLowerCase().includes(busqueda) ||
+            articulo.descripcion.toLowerCase().includes(busqueda)
+        );
+    });
+
+    mostrarArticulos(resultados);
+
+    document.getElementById("articulos").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+/* ==================================================
+   CARRITO
+================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+    const boton = document.getElementById("abrirCarrito");
+    const panel = document.getElementById("panelCarrito");
+
+    if (!boton || !panel) return;
+
+    boton.addEventListener("click", function () {
+        const abierto = panel.classList.toggle("abierto");
+        boton.setAttribute("aria-expanded", String(abierto));
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest(".carrito-flotante")) {
+            panel.classList.remove("abierto");
+            boton.setAttribute("aria-expanded", "false");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaFlux | Carrito y reservas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@400;700;900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #08060b;
+    color: #f1f1f1;
+    font-family: 'Anybody', sans-serif;
+    min-height: 100vh;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("filitafilosa.jpg");
+    background-repeat: repeat;
+    background-size: 300px auto;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: -1;
+    animation: moverFondo 25s linear infinite;
+}
+
+@keyframes moverFondo {
+    from { background-position: 0 center; }
+    to { background-position: 300px center; }
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    background: #050505ed;
+    border-bottom: 2px solid #9333ea;
+}
+
+header img {
+    width: 100px;
+    max-width: 35%;
+}
+
+header h1 {
+    font: 900 clamp(25px, 5vw, 40px) 'Orbitron', sans-serif;
+    color: #b897d6;
+    margin-top: 12px;
+    text-shadow: 0 0 15px #9333ea;
+}
+
+header p {
+    color: #ccc;
+    margin-top: 10px;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    background: #050505;
+}
+
+.menu a {
+    color: #b897d6;
+    text-decoration: none;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+}
+
+.menu a:hover {
+    border-color: #b897d6;
+    background: #9333ea30;
+    color: white;
+}
+
+.contenedor {
+    width: min(1050px, 94%);
+    margin: 35px auto;
+}
+
+/* AVISO DE RESERVAS */
+
+.aviso {
+    background: #170d22;
+    border: 1px solid #9333ea;
+    border-left: 5px solid #b897d6;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 28px;
+    line-height: 1.7;
+}
+
+.aviso h2 {
+    color: #d8b4fe;
+    font: 700 20px 'Orbitron', sans-serif;
+    margin-bottom: 12px;
+}
+
+.aviso strong {
+    color: #e9d5ff;
+}
+
+/* CARRITO */
+
+.titulo-seccion {
+    font: 700 23px 'Orbitron', sans-serif;
+    color: #b897d6;
+    margin-bottom: 20px;
+}
+
+#listaCarrito {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.producto-carrito {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    background: #100b17f2;
+    border: 1px solid #804ea1;
+    border-radius: 9px;
+}
+
+.producto-info {
+    flex: 1;
+}
+
+.producto-info h3 {
+    color: #d8b4fe;
+    font: 700 16px 'Orbitron', sans-serif;
+    margin-bottom: 8px;
+}
+
+.producto-info p {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.producto-acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.producto-acciones input {
+    width: 65px;
+    padding: 8px;
+    background: #08060b;
+    border: 1px solid #b897d6;
+    border-radius: 5px;
+    color: white;
+}
+
+.eliminar {
+    background: #3a102c;
+    border: 1px solid #b897d6;
+    color: white;
+    padding: 9px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.eliminar:hover {
+    background: #9333ea;
+}
+
+.vacio {
+    background: #100b17;
+    border: 1px dashed #804ea1;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    color: #ccc;
+}
+
+/* RESUMEN */
+
+.resumen {
+    background: #100b17f2;
+    border: 1px solid #9333ea;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.resumen p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: #ddd;
+}
+
+.resumen .total {
+    font: 700 21px 'Orbitron', sans-serif;
+    color: #d8b4fe;
+    border-top: 1px solid #804ea1;
+    padding-top: 16px;
+}
+
+/* FORMULARIO */
+
+.formulario {
+    background: #100b17f2;
+    border: 1px solid #804ea1;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.formulario h2 {
+    font: 700 20px 'Orbitron', sans-serif;
+    color: #b897d6;
+    margin-bottom: 12px;
+}
+
+.formulario p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.formulario label {
+    display: block;
+    margin: 13px 0 7px;
+    color: #d8b4fe;
+}
+
+.formulario input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #804ea1;
+    border-radius: 6px;
+    background: #08060b;
+    color: white;
+    font: inherit;
+}
+
+.confirmacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 18px 0;
+    line-height: 1.5;
+    color: #ddd;
+    font-size: 13px;
+}
+
+.confirmacion input {
+    width: auto;
+    margin-top: 4px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 1px solid #b897d6;
+    border-radius: 6px;
+    background: #581c87;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.boton:hover {
+    background: #9333ea;
+}
+
+.boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.botones {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.estado {
+    margin-top: 18px;
+    padding: 15px;
+    background: #170d22;
+    border: 1px solid #804ea1;
+    border-radius: 7px;
+    line-height: 1.6;
+    display: none;
+}
+
+footer {
+    margin-top: 45px;
+    text-align: center;
+    padding: 22px;
+    background: #000;
+    color: #b897d6;
+    border-top: 1px solid #804ea1;
+}
+
+@media (max-width: 600px) {
+    .producto-carrito {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .producto-acciones {
+        width: 100%;
+    }
+
+    .menu {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="limillaflux.gif" alt="Logo NovaFlux">
+    <h1>Carrito de reservas</h1>
+    <p>Prepara tus próximos videojuegos favoritos.</p>
+</header>
+
+<nav class="menu">
+    <a href="inicio.html">Inicio</a>
+    <a href="index.html">Nuestra Biblioteca</a>
+    <a href="playlist.html">ForoFlux</a>
+</nav>
+
+<main class="contenedor">
+
+    <section class="aviso">
+        <h2>¡Importante! Sistema de reservas</h2>
+
+        <p>
+            Los videojuegos que aparecen en nuestra biblioteca todavía
+            <strong>no están disponibles para jugar ni descargar</strong>.
+            Al añadir un título al carrito estás preparando una
+            <strong>reserva anticipada</strong>.
+        </p>
+
+        <p>
+            Cuando el videojuego esté terminado y publicado, NovaFlux
+            podrá avisarte mediante el correo electrónico que facilites.
+            El aviso incluirá la información de disponibilidad y el enlace
+            para acceder al juego.
+        </p>
+
+        <p>
+            <strong>Las reservas no tienen una fecha de lanzamiento garantizada
+            y esta página todavía no procesa pagos.</strong>
+        </p>
+    </section>
+
+    <h2 class="titulo-seccion">Tus videojuegos reservados</h2>
+
+    <section id="listaCarrito">
+        <div class="vacio">Cargando carrito...</div>
+    </section>
+
+    <section class="resumen">
+        <p>
+            <span>Videojuegos reservados:</span>
+            <strong id="cantidadProductos">0</strong>
+        </p>
+
+        <p class="total">
+            <span>Valor orientativo:</span>
+            <strong id="totalCarrito">0,00 €</strong>
+        </p>
+
+        <p>
+            <span>Pago:</span>
+            <strong>No disponible todavía</strong>
+        </p>
+    </section>
+
+    <section class="formulario">
+        <h2>Datos para futuras notificaciones</h2>
+
+        <p>
+            Si deseas recibir información cuando los videojuegos estén
+            disponibles, facilita un correo electrónico de contacto.
+            En esta versión de la web los datos no se envían a ningún
+            servidor ni se tramita una reserva real.
+        </p>
+
+        <form id="formularioReserva">
+            <label for="nombreReserva">Nombre</label>
+            <input
+                type="text"
+                id="nombreReserva"
+                name="nombre"
+                maxlength="80"
+                autocomplete="name"
+                required
+            >
+
+            <label for="correoReserva">Correo electrónico</label>
+            <input
+                type="email"
+                id="correoReserva"
+                name="correo"
+                maxlength="150"
+                autocomplete="email"
+                required
+            >
+
+            <label class="confirmacion">
+                <input type="checkbox" id="aceptarAviso" required>
+                <span>
+                    Entiendo que esto es una solicitud informativa de reserva,
+                    que no estoy realizando un pago y que todavía no puedo
+                    jugar ni descargar los videojuegos.
+                </span>
+            </label>
+
+            <button type="submit" class="boton" id="enviarReserva">
+                Preparar solicitud
+            </button>
+        </form>
+
+        <div class="estado" id="estadoReserva" role="status"></div>
+    </section>
+
+    <div class="botones">
+        <a href="index.html" class="boton">← Volver a la biblioteca</a>
+    </div>
+
+</main>
+
+<footer>
+    NovaFlux — De todo un poco.
+</footer>
+
+<script src="carrito.js"></script>
+
+<script>
+/*
+    Esta página muestra el contenido guardado por carrito.js.
+    No realiza pagos ni envía reservas a un servidor.
+*/
+
+const CLAVE_CARRITO = "novaflux_carrito";
+
+const listaCarrito = document.getElementById("listaCarrito");
+const cantidadProductos = document.getElementById("cantidadProductos");
+const totalCarrito = document.getElementById("totalCarrito");
+
+function obtenerCarrito() {
+    try {
+        const datos = JSON.parse(localStorage.getItem(CLAVE_CARRITO));
+        return Array.isArray(datos) ? datos : [];
+    } catch {
+        return [];
+    }
+}
+
+function guardarCarrito(datos) {
+    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(datos));
+}
+
+function formatoPrecio(numero) {
+    return Number(numero).toLocaleString("es-ES", {
+        style: "currency",
+        currency: "EUR"
+    });
+}
+
+function actualizarCarrito() {
+    const carrito = obtenerCarrito();
+
+    listaCarrito.innerHTML = "";
+
+    let unidades = 0;
+    let total = 0;
+
+    if (carrito.length === 0) {
+        listaCarrito.innerHTML =
+            '<div class="vacio">Todavía no has añadido ningún videojuego.<br>¡Explora nuestra biblioteca!</div>';
+    }
+
+    carrito.forEach((producto, indice) => {
+        const cantidad = Math.max(1, Number(producto.cantidad) || 1);
+        const precio = Math.max(0, Number(producto.precio) || 0);
+
+        unidades += cantidad;
+        total += precio * cantidad;
+
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "producto-carrito";
+
+        const informacion = document.createElement("div");
+        informacion.className = "producto-info";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = producto.nombre || "Videojuego";
+
+        const precioTexto = document.createElement("p");
+        precioTexto.textContent = "Precio orientativo: " + formatoPrecio(precio);
+
+        const subtotal = document.createElement("p");
+        subtotal.textContent = "Subtotal orientativo: " + formatoPrecio(precio * cantidad);
+
+        informacion.append(titulo, precioTexto, subtotal);
+
+        const acciones = document.createElement("div");
+        acciones.className = "producto-acciones";
+
+        const etiqueta = document.createElement("label");
+        etiqueta.textContent = "Cantidad";
+
+        const cantidadInput = document.createElement("input");
+        cantidadInput.type = "number";
+        cantidadInput.min = "1";
+        cantidadInput.max = "99";
+        cantidadInput.value = cantidad;
+        cantidadInput.setAttribute("aria-label", "Cantidad de " + (producto.nombre || "videojuego"));
+
+        cantidadInput.addEventListener("change", () => {
+            const nuevoCarrito = obtenerCarrito();
+            const nuevaCantidad = Math.min(99, Math.max(1, parseInt(cantidadInput.value, 10) || 1));
+
+            if (nuevoCarrito[indice]) {
+                nuevoCarrito[indice].cantidad = nuevaCantidad;
+                guardarCarrito(nuevoCarrito);
+                actualizarCarrito();
+            }
+        });
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.className = "eliminar";
+        eliminar.textContent = "Eliminar";
+
+        eliminar.addEventListener("click", () => {
+            const nuevoCarrito = obtenerCarrito();
+            nuevoCarrito.splice(indice, 1);
+            guardarCarrito(nuevoCarrito);
+            actualizarCarrito();
+        });
+
+        acciones.append(etiqueta, cantidadInput, eliminar);
+        tarjeta.append(informacion, acciones);
+        listaCarrito.appendChild(tarjeta);
+    });
+
+    cantidadProductos.textContent = unidades;
+    totalCarrito.textContent = formatoPrecio(total);
+}
+
+document.getElementById("formularioReserva").addEventListener("submit", (evento) => {
+    evento.preventDefault();
+
+    const carrito = obtenerCarrito();
+    const estado = document.getElementById("estadoReserva");
+
+    if (carrito.length === 0) {
+        estado.style.display = "block";
+        estado.textContent = "Añade al menos un videojuego antes de preparar la solicitud.";
+        return;
+    }
+
+    const nombre = document.getElementById("nombreReserva").value.trim();
+    const correo = document.getElementById("correoReserva").value.trim();
+
+    if (!nombre || !correo || !document.getElementById("aceptarAviso").checked) {
+        return;
+    }
+
+    estado.style.display = "block";
+    estado.textContent =
+        "Tu solicitud se ha preparado en esta página, pero todavía no se ha enviado a NovaFlux. " +
+        "El sistema actual no dispone de un servidor para recibir reservas ni enviar correos. " +
+        "Cuando se conecte ese servicio, podremos activar las notificaciones.";
+
+    console.info("Solicitud de reserva preparada localmente:", {
+        nombre,
+        correo,
+        productos: carrito
+    });
+});
+
+window.addEventListener("storage", (evento) => {
+    if (evento.key === CLAVE_CARRITO) {
+        actualizarCarrito();
+    }
+});
+
+actualizarCarrito();
+</script>
+
+</body>
+</html>
